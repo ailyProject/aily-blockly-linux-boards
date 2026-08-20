@@ -1,16 +1,18 @@
 # aily-blockly-linux-boards
 
-Linux Python 开发板包，给 aily Blockly 的 `linux-ssh` / `linux-serial-shell` 运行时使用。
+Python 开发板包，给 aily Blockly 使用。这不是 Arduino 板卡仓库。
 
-这不是 Arduino 板卡仓库，也不包含 CyberCAM K230 / CanMV。
+| 目录 | npm 包 | 运行时 | 说明 |
+| --- | --- | --- | --- |
+| `cybercam` | `@aily-project/board-cybercam` | `canmv-k230` | 01Studio CyberCAM K230 / CanMV USBDBG |
+| `raspberrypi` | `@aily-project/board-raspberrypi` | `linux-ssh` | 树莓派 Linux CPython |
+| `walnutpi` | `@aily-project/board-walnutpi` | `linux-ssh` | 独立核桃派 Linux CPython |
+| `walnutpi_serial` | `@aily-project/board-walnutpi_serial` | `linux-serial-shell` | 独立核桃派 SERIAL-A |
 
-| 目录 | npm 包 | 运行时 |
-| --- | --- | --- |
-| `raspberrypi` | `@aily-project/board-raspberrypi` | `linux-ssh` |
-| `walnutpi` | `@aily-project/board-walnutpi` | `linux-ssh` |
-| `walnutpi_serial` | `@aily-project/board-walnutpi_serial` | `linux-serial-shell` |
+CyberCAM 模板只依赖 `@aily-project/board-cybercam` + `@aily-project/lib-cybercam`。  
+Linux 模板依赖 `@aily-project/lib-python-core` + `@aily-project/lib-linux-python`。
 
-模板依赖 `@aily-project/lib-python-core` 和 `@aily-project/lib-linux-python`，见 [aily-blockly-linux-libraries](https://github.com/ailyProject/aily-blockly-linux-libraries)。
+积木库见 [aily-blockly-linux-libraries](https://github.com/ailyProject/aily-blockly-linux-libraries)。
 
 ## 开发
 
