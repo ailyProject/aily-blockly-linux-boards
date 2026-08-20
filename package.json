@@ -1,0 +1,8 @@
+{
+  "name": "aily-blockly-linux-boards",
+  "private": true,
+  "description": "Linux Python board packages for aily Blockly: Raspberry Pi SSH, WalnutPi SSH, and WalnutPi SERIAL-A.",
+  "scripts": {
+    "test": "node .scripts/validate-boards-compliance.js --all"
+  }
+}
