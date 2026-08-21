@@ -1,0 +1,18 @@
+{
+  "name": "project_",
+  "version": "0.0.1",
+  "description": "",
+  "board": "Raspberry Pi 4B",
+  "devmode": "python",
+  "dependencies": {
+    "@aily-project/board-raspberrypi_4b": "0.0.1",
+    "@aily-project/lib-core": "0.0.1",
+    "@aily-project/lib-vision": "0.0.1",
+    "@aily-project/lib-network": "0.0.1",
+    "@aily-project/lib-filesystem": "0.0.1",
+    "@aily-project/lib-camera": "0.0.1",
+    "@aily-project/lib-gpio": "0.0.1",
+    "@aily-project/lib-serial": "0.0.1",
+    "@aily-project/lib-audio": "0.0.1"
+  }
+}

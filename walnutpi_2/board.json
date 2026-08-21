@@ -1,0 +1,163 @@
+{
+  "name": "WalnutPi 2B",
+  "version": "1.0.0",
+  "description": "WalnutPi 2B Allwinner T527 Linux Python board over SSH",
+  "core": "linux:python",
+  "type": "allwinner:t527:walnutpi_2b",
+  "mode": ["python"],
+  "runtime": {
+    "kind": "python",
+    "adapter": "linux-ssh",
+    "entry": "main.py",
+    "execution": {
+      "transport": "ssh",
+      "output": "pty-combined",
+      "input": "pty",
+      "stop": "process-group",
+      "files": "sftp",
+      "temporaryRun": true
+    },
+    "deployment": {
+      "autostart": {
+        "kind": "boot-start-sh",
+        "directory": "/boot/start",
+        "backgroundRequired": true
+      }
+    }
+  },
+  "capabilities": {
+    "camera": true,
+    "display": false,
+    "touch": false,
+    "audioInput": true,
+    "audioOutput": true,
+    "imu": false,
+    "wifi": true,
+    "bluetooth": true,
+    "gpio": true,
+    "pwm": true,
+    "uart": true,
+    "i2c": true,
+    "spi": true
+  },
+  "analogPins": [],
+  "digitalPins": [
+    ["PB5 (Pin 3 / SDA1)", "3"],
+    ["PB4 (Pin 5 / SCL1 / PWM8)", "5"],
+    ["PB6 (Pin 7 / PWM10)", "7"],
+    ["PB0 (Pin 8 / UART2 TX)", "8"],
+    ["PB1 (Pin 10 / UART2 RX)", "10"],
+    ["PB13 (Pin 11 / UART7 TX)", "11"],
+    ["PB14 (Pin 12 / UART7 RX)", "12"],
+    ["PI12 (Pin 13 / UART3 RX / PWM13)", "13"],
+    ["PI11 (Pin 15 / UART3 TX / PWM12)", "15"],
+    ["PI10 (Pin 16 / PWM11)", "16"],
+    ["PI9 (Pin 18)", "18"],
+    ["PI4 (Pin 19 / SPI1 MOSI / PWM5)", "19"],
+    ["PI5 (Pin 21 / SPI1 MISO / PWM6)", "21"],
+    ["PI7 (Pin 22 / UART6 RX / PWM8)", "22"],
+    ["PI3 (Pin 23 / SPI1 SCLK / UART5 RX / PWM4)", "23"],
+    ["PI2 (Pin 24 / SPI1 CS0 / UART5 TX / PWM3)", "24"],
+    ["PI6 (Pin 26 / SPI1 CS1 / UART6 TX / PWM7)", "26"],
+    ["PI16 (Pin 27 / SDA2 / PWM17)", "27"],
+    ["PI15 (Pin 28 / SCL2 / PWM16)", "28"],
+    ["PL6 (Pin 29 / PWM26)", "29"],
+    ["PL5 (Pin 31 / PWM25)", "31"],
+    ["PI14 (Pin 32 / PWM15)", "32"],
+    ["PL4 (Pin 33 / PWM24)", "33"],
+    ["PL2 (Pin 35 / UART8 TX / PWM22)", "35"],
+    ["PI13 (Pin 36 / PWM14)", "36"],
+    ["PL3 (Pin 37 / UART8 RX / PWM23)", "37"],
+    ["PI0 (Pin 38 / UART4 TX / PWM1)", "38"],
+    ["PI1 (Pin 40 / UART4 RX / PWM2)", "40"],
+    ["LED (PB8 / onboard)", "42"],
+    ["KEY (PB7 / onboard)", "41"]
+  ],
+  "pwmPins": [
+    ["PWM8 (PB4 / Pin 5)", "5"],
+    ["PWM10 (PB6 / Pin 7)", "7"],
+    ["PWM13 (PI12 / Pin 13)", "13"],
+    ["PWM12 (PI11 / Pin 15)", "15"],
+    ["PWM11 (PI10 / Pin 16)", "16"],
+    ["PWM5 (PI4 / Pin 19)", "19"],
+    ["PWM6 (PI5 / Pin 21)", "21"],
+    ["PWM8 (PI7 / Pin 22)", "22"],
+    ["PWM4 (PI3 / Pin 23)", "23"],
+    ["PWM3 (PI2 / Pin 24)", "24"],
+    ["PWM7 (PI6 / Pin 26)", "26"],
+    ["PWM17 (PI16 / Pin 27)", "27"],
+    ["PWM16 (PI15 / Pin 28)", "28"],
+    ["PWM26 (PL6 / Pin 29)", "29"],
+    ["PWM25 (PL5 / Pin 31)", "31"],
+    ["PWM15 (PI14 / Pin 32)", "32"],
+    ["PWM24 (PL4 / Pin 33)", "33"],
+    ["PWM22 (PL2 / Pin 35)", "35"],
+    ["PWM14 (PI13 / Pin 36)", "36"],
+    ["PWM23 (PL3 / Pin 37)", "37"],
+    ["PWM1 (PI0 / Pin 38)", "38"],
+    ["PWM2 (PI1 / Pin 40)", "40"]
+  ],
+  "serialPort": [
+    ["UART2 (Pin 8/10)", "/dev/ttyS2"],
+    ["UART3 (Pin 15/13)", "/dev/ttyS3"],
+    ["UART4 (Pin 38/40)", "/dev/ttyS4"],
+    ["UART5 (Pin 24/23)", "/dev/ttyS5"],
+    ["UART6 (Pin 26/22)", "/dev/ttyS6"],
+    ["UART7 (Pin 11/12)", "/dev/ttyS7"],
+    ["UART8 (Pin 35/37)", "/dev/ttyS8"]
+  ],
+  "serialPins": {
+    "/dev/ttyS2": [["TX", "8"], ["RX", "10"]],
+    "/dev/ttyS3": [["TX", "15"], ["RX", "13"]],
+    "/dev/ttyS4": [["TX", "38"], ["RX", "40"]],
+    "/dev/ttyS5": [["TX", "24"], ["RX", "23"]],
+    "/dev/ttyS6": [["TX", "26"], ["RX", "22"]],
+    "/dev/ttyS7": [["TX", "11"], ["RX", "12"]],
+    "/dev/ttyS8": [["TX", "35"], ["RX", "37"]]
+  },
+  "serialSpeed": [
+    ["9600", "9600"],
+    ["19200", "19200"],
+    ["38400", "38400"],
+    ["57600", "57600"],
+    ["115200", "115200"]
+  ],
+  "i2c": [
+    ["I2C1", "I2C1"],
+    ["I2C2", "I2C2"]
+  ],
+  "i2cPins": {
+    "I2C1": [["SDA", "3"], ["SCL", "5"]],
+    "I2C2": [["SDA", "27"], ["SCL", "28"]]
+  },
+  "spi": [
+    ["SPI1", "SPI1"]
+  ],
+  "spiPins": {
+    "SPI1": [
+      ["CS0", "24"],
+      ["CS1", "26"],
+      ["SCLK", "23"],
+      ["MOSI", "19"],
+      ["MISO", "21"]
+    ]
+  },
+  "builtinLed": [
+    ["LED (PB8)", "42"]
+  ],
+  "builtinButton": [
+    ["KEY (PB7)", "41"]
+  ],
+  "cameraConfig": {
+    "interface": "v4l2",
+    "supportedModels": ["ov5647", "usb-uvc"],
+    "device": "/dev/video0",
+    "pins": {}
+  },
+  "specialPins": {
+    "led": "42",
+    "key": "41",
+    "camera": "/dev/video0",
+    "uart": "/dev/ttyS2"
+  }
+}

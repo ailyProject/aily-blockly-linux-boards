@@ -1,0 +1,32 @@
+{
+  "name": "@aily-project/board-raspberrypi_4b",
+  "nickname": "Raspberry Pi 4B",
+  "version": "0.0.1",
+  "description": "Raspberry Pi 4B BCM2711 Linux board for Python Blockly over SSH. Uses CPython on Raspberry Pi OS.",
+  "description_en": "Raspberry Pi 4B BCM2711 Linux board for Python Blockly over SSH. Uses CPython on Raspberry Pi OS.",
+  "description_zh_cn": "Raspberry Pi 4B（BCM2711）Linux 开发板，通过 SSH 在 Raspberry Pi OS 上运行 Python Blockly。",
+  "description_zh_hk": "Raspberry Pi 4B（BCM2711）Linux 開發板，透過 SSH 在 Raspberry Pi OS 上執行 Python Blockly。",
+  "description_ja": "Raspberry Pi OS 上の CPython を SSH 経由で実行する Raspberry Pi 4B（BCM2711）向け Python Blockly ボードです。",
+  "description_ko": "Raspberry Pi OS의 CPython을 SSH로 실행하는 Raspberry Pi 4B(BCM2711)용 Python Blockly 보드입니다.",
+  "description_de": "Raspberry Pi 4B (BCM2711) Linux-Board für Python Blockly über SSH mit CPython unter Raspberry Pi OS.",
+  "description_fr": "Carte Linux Raspberry Pi 4B (BCM2711) pour Python Blockly via SSH avec CPython sous Raspberry Pi OS.",
+  "description_es": "Placa Linux Raspberry Pi 4B (BCM2711) para Python Blockly por SSH con CPython en Raspberry Pi OS.",
+  "description_pt": "Placa Linux Raspberry Pi 4B (BCM2711) para Python Blockly via SSH com CPython no Raspberry Pi OS.",
+  "description_ru": "Плата Raspberry Pi 4B (BCM2711) для Python Blockly по SSH с CPython в Raspberry Pi OS.",
+  "description_ar": "لوحة Raspberry Pi 4B ‏(BCM2711) لنظام Linux لتشغيل Python Blockly عبر SSH على Raspberry Pi OS.",
+  "brand": "RaspberryPi",
+  "url": "https://www.raspberrypi.com/products/raspberry-pi-4-model-b/",
+  "keywords": [
+    "aily",
+    "blockly",
+    "board",
+    "RaspberryPi",
+    "RaspberryPi4",
+    "BCM2711",
+    "Linux",
+    "Python",
+    "SSH"
+  ],
+  "author": "RaspberryPi",
+  "license": "MIT"
+}

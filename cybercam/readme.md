@@ -17,6 +17,12 @@ CyberCAM is a Python-only AI camera board from 01Studio based on the K230. This 
 
 The desktop application sends generated Python to the CanMV backend with `runScript`. The backend returns lifecycle state through `scriptState`, terminal text through `scriptOutput`, and preview JPEG frames through `frame`. Stop is sent to the device rather than implemented by killing a local Python process.
 
+## Libraries
+
+New projects install `@aily-project/lib-cybercam` 0.0.1 for the 49 CyberCAM-specific blocks. The 52 portable blocks removed from that package are supplied by `@aily-project/lib-python-core`, `lib-python-vision`, `lib-python-network`, and `lib-python-filesystem`, all at 0.0.1. Together they preserve the previous 101-block template surface without exposing any `linux-*` hardware blocks.
+
+The starter program uses `python_start` and `python_forever` from `lib-python-core`. CyberCAM GPIO/PWM, UART, camera/display, KPU, audio, IMU, and chip-ID operations continue to use the platform-specific `cybercam_*` blocks.
+
 USB discovery uses VID/PID `1209:abd1`. A real CyberCAM K230 was detected with these identifiers and successfully exercised through detect, connect, temporary run, output/state events, root-directory listing, firmware query, stop, and disconnect.
 
 ## Autostart deployment

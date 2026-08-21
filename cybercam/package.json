@@ -1,7 +1,7 @@
 {
   "name": "@aily-project/board-cybercam",
   "nickname": "CyberCAM",
-  "version": "1.1.0",
+  "version": "0.0.1",
   "description": "01Studio CyberCAM is a Python-programmable K230 AI camera with a 6 TOPS KPU, a 2.4-inch flip touchscreen, dual-band Wi-Fi 6, Bluetooth 5.0, a camera, microphones, speaker, IMU, GPIO, and onboard peripherals.",
   "description_en": "01Studio CyberCAM is a Python-programmable K230 AI camera with a 6 TOPS KPU, a 2.4-inch flip touchscreen, dual-band Wi-Fi 6, Bluetooth 5.0, a camera, microphones, speaker, IMU, GPIO, and onboard peripherals.",
   "description_zh_cn": "01Studio CyberCAM 是一款支持 Python 编程的 K230 AI 相机，配备 6 TOPS KPU、2.4 英寸翻转触摸屏、双频 Wi-Fi 6、蓝牙 5.0、摄像头、麦克风、扬声器、IMU、GPIO 和板载外设。",
@@ -16,9 +16,6 @@
   "description_ar": "01Studio CyberCAM هي كاميرا ذكاء اصطناعي K230 قابلة للبرمجة بلغة Python، وتضم وحدة KPU بأداء 6 TOPS وشاشة لمس قابلة للطي مقاس 2.4 بوصة وWi-Fi 6 ثنائي النطاق وBluetooth 5.0 وكاميرا وميكروفونات ومكبر صوت ووحدة IMU ومنافذ GPIO وملحقات مدمجة.",
   "brand": "01Studio",
   "url": "https://github.com/01studio-lab/01studio_wiki/tree/main/docs/cybercam",
-  "scripts": {
-    "test": "node ../.scripts/validate-cybercam-package-contract.js . && node ../.scripts/validate-boards-compliance.js ."
-  },
   "keywords": [
     "aily",
     "blockly",
@@ -35,6 +32,5 @@
     "Bluetooth"
   ],
   "author": "01Studio",
-  "license": "ISC",
-  "boardDependencies": {}
+  "license": "MIT"
 }

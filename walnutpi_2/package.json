@@ -1,0 +1,32 @@
+{
+  "name": "@aily-project/board-walnutpi_2",
+  "nickname": "WalnutPi 2B",
+  "version": "0.0.1",
+  "description": "WalnutPi 2B Allwinner T527 Linux board for Python Blockly over SSH.",
+  "description_en": "WalnutPi 2B Allwinner T527 Linux board for Python Blockly over SSH.",
+  "description_zh_cn": "WalnutPi 2B 全志 T527 Linux 开发板，通过 SSH 运行 Python Blockly。",
+  "description_zh_hk": "WalnutPi 2B 全志 T527 Linux 開發板，透過 SSH 執行 Python Blockly。",
+  "description_ja": "SSH 経由で Python Blockly を実行する Allwinner T527 搭載 WalnutPi 2B Linux ボード。",
+  "description_ko": "SSH를 통해 Python Blockly를 실행하는 Allwinner T527 기반 WalnutPi 2B Linux 보드입니다.",
+  "description_de": "WalnutPi-2B-Linux-Board mit Allwinner T527 für Python Blockly über SSH.",
+  "description_fr": "Carte Linux WalnutPi 2B avec Allwinner T527 pour Python Blockly via SSH.",
+  "description_es": "Placa Linux WalnutPi 2B con Allwinner T527 para Python Blockly mediante SSH.",
+  "description_pt": "Placa Linux WalnutPi 2B com Allwinner T527 para Python Blockly via SSH.",
+  "description_ru": "Linux-плата WalnutPi 2B на Allwinner T527 для Python Blockly через SSH.",
+  "description_ar": "لوحة WalnutPi 2B Linux بمعالج Allwinner T527 لتشغيل Python Blockly عبر SSH.",
+  "brand": "WalnutPi",
+  "url": "https://wiki.walnutpi.com/docs/walnutpi_2/",
+  "keywords": [
+    "aily",
+    "blockly",
+    "board",
+    "WalnutPi",
+    "WalnutPi 2B",
+    "T527",
+    "Linux",
+    "Python",
+    "SSH"
+  ],
+  "author": "WalnutPi",
+  "license": "MIT"
+}
