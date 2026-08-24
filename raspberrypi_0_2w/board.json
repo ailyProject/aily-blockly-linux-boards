@@ -5,25 +5,7 @@
   "core": "linux:python",
   "type": "broadcom:bcm2710a1:raspberrypi_0_2w",
   "mode": ["python"],
-  "runtime": {
-    "kind": "python",
-    "adapter": "linux-ssh",
-    "entry": "main.py",
-    "execution": {
-      "transport": "ssh",
-      "output": "pty-combined",
-      "input": "pty",
-      "stop": "process-group",
-      "files": "sftp",
-      "temporaryRun": true
-    },
-    "deployment": {
-      "autostart": {
-        "kind": "systemd-user",
-        "unitDirectory": "~/.config/systemd/user"
-      }
-    }
-  },
+  "connector": ["ssh"],
   "capabilities": {
     "camera": true,
     "display": false,

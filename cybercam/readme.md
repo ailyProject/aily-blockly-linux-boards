@@ -1,21 +1,16 @@
 # CyberCAM
 
-CyberCAM is a Python-only AI camera board from 01Studio based on the K230. This package selects the `canmv-k230` runtime adapter and uses `main.py` as the project entry file.
+CyberCAM is a Python-only AI camera board from 01Studio based on the K230. Its board package declares both SSH and serial connection support, while the project package keeps `devmode: "python"` and uses `main.py` as the generated entry file.
 
-## Runtime contract
+## Project and connection contract
 
 | Setting | Value |
 | --- | --- |
-| Project mode | Python |
-| Runtime adapter | `canmv-k230` |
-| Temporary-run transport | CanMV USBDBG |
-| Output | Backend `scriptOutput` event stream |
-| Input | CanMV REPL input |
-| Stop | Device interrupt |
-| Remote files | CanMV IO protocol |
+| Board modes | `["python"]` |
+| Connectors | `ssh`, `serial` |
 | Entry file | `main.py` |
 
-The desktop application sends generated Python to the CanMV backend with `runScript`. The backend returns lifecycle state through `scriptState`, terminal text through `scriptOutput`, and preview JPEG frames through `frame`. Stop is sent to the device rather than implemented by killing a local Python process.
+The desktop application selects one of the connectors declared by `board.json`, then synchronizes and runs the generated Python project through that connector.
 
 ## Libraries
 
@@ -34,7 +29,7 @@ CyberCAM's Debian image executes shell scripts placed in `/boot/start/` during s
 python3 -u /home/pi/main.py &
 ```
 
-The trailing `&` is required for a long-running program so that the startup script does not block other system services. This package records that behavior as a `boot-start-sh` deployment profile. The current desktop adapter implements temporary CanMV execution and remote file operations; a guided one-click autostart installer is a separate future UI feature.
+The trailing `&` is required for a long-running program so that the startup script does not block other system services. A guided one-click autostart installer remains a separate future UI feature.
 
 ## Board capabilities
 

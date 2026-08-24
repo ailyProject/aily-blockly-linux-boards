@@ -2,13 +2,13 @@
 
 Python 开发板包，给 aily Blockly 使用。这不是 Arduino 板卡仓库。
 
-| 目录 | npm 包 | 运行时 | 说明 |
+| 目录 | npm 包 | 连接方式 | 说明 |
 | --- | --- | --- | --- |
-| `cybercam` | `@aily-project/board-cybercam` | `canmv-k230` | 01Studio CyberCAM K230 / CanMV USBDBG |
-| `raspberrypi_5b` | `@aily-project/board-raspberrypi_5b` | `linux-ssh` | Raspberry Pi 5B / BCM2712 + RP1 |
-| `raspberrypi_4b` | `@aily-project/board-raspberrypi_4b` | `linux-ssh` | Raspberry Pi 4B / BCM2711 |
-| `raspberrypi_0_2w` | `@aily-project/board-raspberrypi_0_2w` | `linux-ssh` | Raspberry Pi Zero 2 W / RP3A0 + BCM2710A1 |
-| `walnutpi_2` | `@aily-project/board-walnutpi_2` | `linux-ssh` | WalnutPi 2B / Allwinner T527 Linux CPython |
+| `cybercam` | `@aily-project/board-cybercam` | `ssh`、`serial` | 01Studio CyberCAM K230 |
+| `raspberrypi_5b` | `@aily-project/board-raspberrypi_5b` | `ssh` | Raspberry Pi 5B / BCM2712 + RP1 |
+| `raspberrypi_4b` | `@aily-project/board-raspberrypi_4b` | `ssh` | Raspberry Pi 4B / BCM2711 |
+| `raspberrypi_0_2w` | `@aily-project/board-raspberrypi_0_2w` | `ssh` | Raspberry Pi Zero 2 W / RP3A0 + BCM2710A1 |
+| `walnutpi_2` | `@aily-project/board-walnutpi_2` | `ssh` | WalnutPi 2B / Allwinner T527 Linux CPython |
 
 Raspberry Pi Zero 2 W/4B/5B 与 WalnutPi 2B 模板使用当前拆分包 `@aily-project/lib-core`、`lib-vision`、`lib-network`、`lib-filesystem`、`lib-camera`、`lib-gpio`、`lib-serial` 和 `lib-audio`。CyberCAM 保留自己的 CanMV 配套依赖。
 

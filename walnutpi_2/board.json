@@ -5,26 +5,7 @@
   "core": "linux:python",
   "type": "allwinner:t527:walnutpi_2b",
   "mode": ["python"],
-  "runtime": {
-    "kind": "python",
-    "adapter": "linux-ssh",
-    "entry": "main.py",
-    "execution": {
-      "transport": "ssh",
-      "output": "pty-combined",
-      "input": "pty",
-      "stop": "process-group",
-      "files": "sftp",
-      "temporaryRun": true
-    },
-    "deployment": {
-      "autostart": {
-        "kind": "boot-start-sh",
-        "directory": "/boot/start",
-        "backgroundRequired": true
-      }
-    }
-  },
+  "connector": ["ssh"],
   "capabilities": {
     "camera": true,
     "display": false,

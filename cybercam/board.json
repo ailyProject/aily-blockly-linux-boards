@@ -2,30 +2,10 @@
   "name": "CyberCAM",
   "version": "1.1.0",
   "description": "01Studio CyberCAM K230 Python AI camera",
+  "core": "linux:python",
   "type": "canaan:k230:cybercam",
-  "mode": [
-    "python"
-  ],
-  "runtime": {
-    "kind": "python",
-    "adapter": "canmv-k230",
-    "entry": "main.py",
-    "execution": {
-      "transport": "canmv-usbdbg",
-      "output": "event-stream",
-      "input": "repl",
-      "stop": "device-interrupt",
-      "files": "canmv-io",
-      "temporaryRun": true
-    },
-    "deployment": {
-      "autostart": {
-        "kind": "boot-start-sh",
-        "directory": "/boot/start",
-        "backgroundRequired": true
-      }
-    }
-  },
+  "mode": ["python"],
+  "connector": ["ssh", "serial"],
   "capabilities": {
     "camera": true,
     "display": true,

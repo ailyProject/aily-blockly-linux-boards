@@ -4,12 +4,12 @@ Raspberry Pi 5B（官方产品名 Raspberry Pi 5）Linux Python 板卡包，面�
 
 这不是 Raspberry Pi Pico；Pico 继续使用 `@aily-project/board-raspberrypi_pico` 和 RP2040 Arduino/UF2 工具链。
 
-## Runtime contract
+## Project and connection contract
 
 | Setting | Value |
 | --- | --- |
-| Project mode | Python |
-| Runtime adapter | `linux-ssh` |
+| Board modes | `["python"]` |
+| Connector | `ssh` |
 | Temporary-run transport | SSH PTY |
 | Output / input | Combined PTY / PTY |
 | Stop | Process group with token + start time |

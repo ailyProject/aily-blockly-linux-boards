@@ -1,13 +1,13 @@
 # WalnutPi 2B
 
-本包对应 Allwinner T527（8 核 Cortex-A55，最高 1.8 GHz）的 WalnutPi 2B，使用 Debian CPython，并通过 `linux-ssh` 运行时执行 `main.py`。目录名和 npm 包名分别为 `walnutpi_2`、`@aily-project/board-walnutpi_2`；底层兼容类型保留为 `allwinner:t527:walnutpi_2b`，供配套积木库识别。
+本包对应 Allwinner T527（8 核 Cortex-A55，最高 1.8 GHz）的 WalnutPi 2B，使用 Debian CPython，并通过 SSH 连接执行 `main.py`。目录名和 npm 包名分别为 `walnutpi_2`、`@aily-project/board-walnutpi_2`；底层兼容类型保留为 `allwinner:t527:walnutpi_2b`，供配套积木库识别。
 
-## 运行时约定
+## 项目与连接约定
 
 | 配置 | 值 |
 | --- | --- |
-| 开发模式 | Python |
-| 运行时适配器 | `linux-ssh` |
+| 板卡模式 | `["python"]` |
+| 连接方式 | `ssh` |
 | 临时运行 | SSH PTY + SFTP |
 | 入口文件 | `main.py` |
 | 开机自启动 | `/boot/start/aily-<project>.sh` |
