@@ -2,7 +2,7 @@
   "name": "aily-blockly-linux-boards",
   "version": "0.0.1",
   "private": true,
-  "description": "Python board packages for aily Blockly: CyberCAM K230, Raspberry Pi Zero 2 W/4B/5B SSH, and WalnutPi 2B SSH.",
+  "description": "Python board packages for aily Blockly: CyberCAM K230, NVIDIA Jetson Orin, Raspberry Pi Zero 2 W/4B/5B, and WalnutPi 2B.",
   "scripts": {
     "test": "node --test test/*.test.js"
   }

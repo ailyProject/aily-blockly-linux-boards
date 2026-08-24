@@ -1,0 +1,112 @@
+{
+  "name": "NVIDIA Jetson AGX Orin",
+  "version": "1.0.0",
+  "description": "NVIDIA Jetson AGX Orin Linux Python developer kit on the P3737 reference carrier over SSH",
+  "core": "linux:python",
+  "type": "nvidia:tegra234:jetson_agx_orin",
+  "mode": ["python"],
+  "connector": ["ssh"],
+  "capabilities": {
+    "camera": true,
+    "display": false,
+    "touch": false,
+    "audioInput": true,
+    "audioOutput": true,
+    "imu": false,
+    "wifi": true,
+    "bluetooth": true,
+    "gpio": true,
+    "pwm": true,
+    "uart": true,
+    "i2c": true,
+    "spi": true
+  },
+  "analogPins": [],
+  "digitalPins": [
+    ["MCLK05 (Pin 7 / BCM4)", "4"],
+    ["UART1_RTS (Pin 11 / BCM17, output-only)", "17"],
+    ["I2S2_CLK (Pin 12 / BCM18)", "18"],
+    ["PWM8 / PWM01 (Pin 13 / BCM27)", "27"],
+    ["GPIO27 / PWM1 (Pin 15 / BCM22)", "22"],
+    ["GPIO08 / DMIC_DATA (Pin 16 / BCM23)", "23"],
+    ["GPIO35 / PWM5 (Pin 18 / BCM24)", "24"],
+    ["SPI1_MOSI (Pin 19 / BCM10)", "10"],
+    ["SPI1_MISO (Pin 21 / BCM9)", "9"],
+    ["GPIO17 (Pin 22 / BCM25)", "25"],
+    ["SPI1_CLK (Pin 23 / BCM11)", "11"],
+    ["SPI1_CS0 (Pin 24 / BCM8)", "8"],
+    ["SPI1_CS1 (Pin 26 / BCM7)", "7"],
+    ["CAN0_DIN (Pin 29 / BCM5)", "5"],
+    ["CAN0_DOUT (Pin 31 / BCM6)", "6"],
+    ["GPIO09 / DMIC_CLK (Pin 32 / BCM12)", "12"],
+    ["CAN1_DOUT (Pin 33 / BCM13)", "13"],
+    ["I2S2_FS (Pin 35 / BCM19)", "19"],
+    ["UART1_CTS (Pin 36 / BCM16, input-only)", "16"],
+    ["CAN1_DIN (Pin 37 / BCM26)", "26"],
+    ["I2S2_DIN (Pin 38 / BCM20)", "20"],
+    ["I2S2_DOUT (Pin 40 / BCM21)", "21"]
+  ],
+  "pwmPins": [
+    ["PWM8 / PWM01 (Pin 13)", "27"],
+    ["PWM1 / GPIO27 (Pin 15)", "22"],
+    ["PWM5 / GPIO35 (Pin 18)", "24"]
+  ],
+  "serialPort": [
+    ["UART1 current (JP6/7, Pin 8/10)", "/dev/ttyTHS1"],
+    ["UART1 legacy (JP5, Pin 8/10)", "/dev/ttyTHS0"]
+  ],
+  "serialPins": {
+    "/dev/ttyTHS1": [
+      ["TX", "14"],
+      ["RX", "15"]
+    ],
+    "/dev/ttyTHS0": [
+      ["TX", "14"],
+      ["RX", "15"]
+    ]
+  },
+  "serialSpeed": [
+    ["9600", "9600"],
+    ["19200", "19200"],
+    ["38400", "38400"],
+    ["57600", "57600"],
+    ["115200", "115200"]
+  ],
+  "i2c": [
+    ["J30 I2C8 (Pin 3/5, /dev/i2c-7)", "I2C7"],
+    ["J30 I2C2 shared (Pin 27/28, /dev/i2c-1)", "I2C1"]
+  ],
+  "i2cPins": {
+    "I2C7": [
+      ["SDA", "2"],
+      ["SCL", "3"]
+    ],
+    "I2C1": [
+      ["SDA", "0"],
+      ["SCL", "1"]
+    ]
+  },
+  "spi": [
+    ["SPI1", "SPI1"]
+  ],
+  "spiPins": {
+    "SPI1": [
+      ["CS0", "8"],
+      ["CS1", "7"],
+      ["SCLK", "11"],
+      ["MOSI", "10"],
+      ["MISO", "9"]
+    ]
+  },
+  "builtinLed": [],
+  "cameraConfig": {
+    "interface": "v4l2",
+    "supportedModels": ["usb-uvc"],
+    "device": "/dev/video0",
+    "pins": {}
+  },
+  "specialPins": {
+    "camera": "/dev/video0",
+    "uart": "/dev/ttyTHS1"
+  }
+}

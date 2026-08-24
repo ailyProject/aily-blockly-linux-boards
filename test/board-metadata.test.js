@@ -6,11 +6,30 @@ const path = require('node:path');
 const repositoryRoot = path.resolve(__dirname, '..');
 const expectedConnectors = {
   cybercam: ['ssh', 'serial'],
+  jetson_agx_orin: ['ssh'],
+  jetson_orin_nano: ['ssh'],
+  jetson_orin_nx: ['ssh'],
   raspberrypi_0_2w: ['ssh'],
   raspberrypi_4b: ['ssh'],
   raspberrypi_5b: ['ssh'],
   walnutpi_2: ['ssh'],
 };
+
+const jetsonBoards = [
+  'jetson_orin_nano',
+  'jetson_orin_nx',
+  'jetson_agx_orin',
+];
+
+const linuxFeatureLibraries = [
+  '@aily-project/lib-vision',
+  '@aily-project/lib-network',
+  '@aily-project/lib-filesystem',
+  '@aily-project/lib-camera',
+  '@aily-project/lib-gpio',
+  '@aily-project/lib-serial',
+  '@aily-project/lib-audio',
+];
 
 const pythonFoundationLibraries = [
   '@aily-project/lib-core',
@@ -66,5 +85,60 @@ test('cybercam template declares the current foundation and board-specific libra
   const project = readJson('cybercam', 'template', 'package.json');
   for (const packageName of cybercamTemplateLibraries) {
     assert.equal(project.dependencies[packageName], '0.0.1');
+  }
+});
+
+for (const boardDirectory of jetsonBoards) {
+  test(`${boardDirectory} is a complete NVIDIA SSH board package`, () => {
+    const board = readJson(boardDirectory, 'board.json');
+    const packageMetadata = readJson(boardDirectory, 'package.json');
+    const project = readJson(boardDirectory, 'template', 'package.json');
+
+    assert.match(board.type, /^nvidia:tegra234:jetson_/);
+    assert.equal(packageMetadata.nickname, board.name);
+    assert.equal(packageMetadata.name, `@aily-project/board-${boardDirectory}`);
+    assert.equal(project.board, board.name);
+    assert.equal(project.dependencies[packageMetadata.name], '0.0.1');
+    assert.deepEqual(readJson(boardDirectory, 'menu.json'), []);
+    assert.ok(fs.readFileSync(path.join(repositoryRoot, boardDirectory, 'readme.md'), 'utf8').length > 0);
+    for (const packageName of linuxFeatureLibraries) {
+      assert.equal(project.dependencies[packageName], '0.0.1');
+    }
+
+    assert.deepEqual(board.cameraConfig.supportedModels, ['usb-uvc']);
+    assert.equal(new Set(board.digitalPins.map(([, value]) => value)).size, board.digitalPins.length);
+    assert.deepEqual(
+      board.serialPort.map(([, value]) => value).sort(),
+      Object.keys(board.serialPins).sort(),
+    );
+    assert.deepEqual(
+      board.i2c.map(([, value]) => value).sort(),
+      Object.keys(board.i2cPins).sort(),
+    );
+    assert.deepEqual(
+      board.spi.map(([, value]) => value).sort(),
+      Object.keys(board.spiPins).sort(),
+    );
+    const image = fs.readFileSync(path.join(repositoryRoot, boardDirectory, 'board.webp'));
+    assert.ok(image.length > 0);
+    const imageHeader = image.subarray(0, 12);
+    assert.equal(imageHeader.subarray(0, 4).toString('ascii'), 'RIFF');
+    assert.equal(imageHeader.subarray(8, 12).toString('ascii'), 'WEBP');
+    assert.equal(image.subarray(12, 16).toString('ascii'), 'VP8X');
+    assert.notEqual(image[20] & 0x10, 0, 'board.webp must contain an alpha channel');
+    assert.equal(image.readUIntLE(24, 3) + 1, 200);
+    assert.equal(image.readUIntLE(27, 3) + 1, 200);
+
+    for (const locale of ['ar', 'de', 'en', 'es', 'fr', 'ja', 'ko', 'pt', 'ru', 'zh_cn', 'zh_hk']) {
+      assert.deepEqual(readJson(boardDirectory, 'i18n', `${locale}.json`), {});
+    }
+  });
+}
+
+test('Jetson Orin Nano and Orin NX share the P3768 header profile', () => {
+  const nano = readJson('jetson_orin_nano', 'board.json');
+  const nx = readJson('jetson_orin_nx', 'board.json');
+  for (const field of ['digitalPins', 'pwmPins', 'serialPort', 'serialPins', 'i2c', 'i2cPins', 'spi', 'spiPins']) {
+    assert.deepEqual(nx[field], nano[field]);
   }
 });

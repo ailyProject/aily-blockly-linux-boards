@@ -1,0 +1,24 @@
+{
+  "name": "project_",
+  "version": "0.0.1",
+  "description": "",
+  "board": "NVIDIA Jetson Orin Nano",
+  "devmode": "python",
+  "dependencies": {
+    "@aily-project/board-jetson_orin_nano": "0.0.1",
+    "@aily-project/lib-core": "0.0.1",
+    "@aily-project/lib-core-logic": "0.0.1",
+    "@aily-project/lib-core-loop": "0.0.1",
+    "@aily-project/lib-core-math": "0.0.1",
+    "@aily-project/lib-core-text": "0.0.1",
+    "@aily-project/lib-core-variables": "0.0.1",
+    "@aily-project/lib-datetime": "0.0.1",
+    "@aily-project/lib-vision": "0.0.1",
+    "@aily-project/lib-network": "0.0.1",
+    "@aily-project/lib-filesystem": "0.0.1",
+    "@aily-project/lib-camera": "0.0.1",
+    "@aily-project/lib-gpio": "0.0.1",
+    "@aily-project/lib-serial": "0.0.1",
+    "@aily-project/lib-audio": "0.0.1"
+  }
+}
