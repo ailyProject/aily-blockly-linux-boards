@@ -28,5 +28,6 @@
     "SSH"
   ],
   "author": "RaspberryPi",
+  "state": "todo",
   "license": "MIT"
 }
