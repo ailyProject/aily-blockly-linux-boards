@@ -10,7 +10,7 @@ Python 开发板包，给 aily Blockly 使用。这不是 Arduino 板卡仓库�
 | `raspberrypi_0_2w` | `@aily-project/board-raspberrypi_0_2w` | `ssh` | Raspberry Pi Zero 2 W / RP3A0 + BCM2710A1 |
 | `walnutpi_2` | `@aily-project/board-walnutpi_2` | `ssh` | WalnutPi 2B / Allwinner T527 Linux CPython |
 
-Raspberry Pi Zero 2 W/4B/5B 与 WalnutPi 2B 模板使用当前拆分包 `@aily-project/lib-core`、`lib-vision`、`lib-network`、`lib-filesystem`、`lib-camera`、`lib-gpio`、`lib-serial` 和 `lib-audio`。CyberCAM 保留自己的 CanMV 配套依赖。
+所有 Linux 板卡模板都显式依赖 Python 程序结构库 `@aily-project/lib-core`，以及逻辑、循环、数学、文字、变量和日期时间基础库（`lib-core-*`、`lib-datetime`）。Raspberry Pi Zero 2 W/4B/5B 与 WalnutPi 2B 再按板卡能力加载通用 Linux 功能库；CyberCAM 使用 `lib-cybercam`、`lib-cybercam-gpio`、`lib-cybercam-cv` 和 `lib-serial` 等当前拆分包。
 
 积木库见 [aily-blockly-linux-libraries](https://github.com/ailyProject/aily-blockly-linux-libraries)。
 

@@ -6,10 +6,20 @@
   "devmode": "python",
   "dependencies": {
     "@aily-project/board-cybercam": "0.0.1",
+    "@aily-project/lib-core": "0.0.1",
+    "@aily-project/lib-core-logic": "0.0.1",
+    "@aily-project/lib-core-loop": "0.0.1",
+    "@aily-project/lib-core-math": "0.0.1",
+    "@aily-project/lib-core-text": "0.0.1",
+    "@aily-project/lib-core-variables": "0.0.1",
+    "@aily-project/lib-datetime": "0.0.1",
     "@aily-project/lib-cybercam": "0.0.1",
-    "@aily-project/lib-python-core": "0.0.1",
-    "@aily-project/lib-python-vision": "0.0.1",
-    "@aily-project/lib-python-network": "0.0.1",
-    "@aily-project/lib-python-filesystem": "0.0.1"
+    "@aily-project/lib-cybercam-cv": "0.0.1",
+    "@aily-project/lib-cybercam-gpio": "0.0.1",
+    "@aily-project/lib-vision": "0.0.1",
+    "@aily-project/lib-network": "0.0.1",
+    "@aily-project/lib-file": "0.0.1",
+    "@aily-project/lib-filesystem": "0.0.1",
+    "@aily-project/lib-serial": "0.0.1"
   }
 }

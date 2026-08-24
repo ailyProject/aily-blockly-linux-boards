@@ -14,11 +14,11 @@ The desktop application selects one of the connectors declared by `board.json`, 
 
 ## Libraries
 
-New projects install `@aily-project/lib-cybercam` 0.0.1 for the 49 CyberCAM-specific blocks. The 52 portable blocks removed from that package are supplied by `@aily-project/lib-python-core`, `lib-python-vision`, `lib-python-network`, and `lib-python-filesystem`, all at 0.0.1. Together they preserve the previous 101-block template surface without exposing any `linux-*` hardware blocks.
+Like the Arduino UNO template's `lib-core-*` dependencies, the CyberCAM template explicitly installs its language foundation. Program structure comes from `@aily-project/lib-core`; logic, loops, math, text, and variables come from the matching `lib-core-*` packages; and date/time blocks come from `@aily-project/lib-datetime`.
 
-The starter program uses `python_start` and `python_forever` from `lib-python-core`. CyberCAM GPIO/PWM, UART, camera/display, KPU, audio, IMU, and chip-ID operations continue to use the platform-specific `cybercam_*` blocks.
+Portable vision, networking, file, and system operations come from `lib-vision`, `lib-network`, `lib-file`, and `lib-filesystem`. Board-specific peripherals are split between `lib-cybercam`, `lib-cybercam-gpio`, `lib-cybercam-cv`, and `lib-serial`. All template packages currently use version `0.0.1`.
 
-USB discovery uses VID/PID `1209:abd1`. A real CyberCAM K230 was detected with these identifiers and successfully exercised through detect, connect, temporary run, output/state events, root-directory listing, firmware query, stop, and disconnect.
+The starter program uses `python_start` and `python_forever` from `lib-core`. VID/PID `1209:abd1` are retained for serial discovery only; SSH and serial remain the two connectors declared by `board.json`.
 
 ## Autostart deployment
 
