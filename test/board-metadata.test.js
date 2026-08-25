@@ -21,15 +21,58 @@ const jetsonBoards = [
   'jetson_agx_orin',
 ];
 
-const linuxFeatureLibraries = [
+const portableFeatureLibraries = [
+  '@aily-project/lib-file',
+  '@aily-project/lib-json',
   '@aily-project/lib-vision',
   '@aily-project/lib-network',
   '@aily-project/lib-filesystem',
   '@aily-project/lib-camera',
-  '@aily-project/lib-gpio',
   '@aily-project/lib-serial',
   '@aily-project/lib-audio',
 ];
+
+const templateLibraries = {
+  cybercam: [
+    '@aily-project/lib-cybercam',
+    '@aily-project/lib-cybercam-cv',
+    '@aily-project/lib-cybercam-gpio',
+    '@aily-project/lib-vision',
+    '@aily-project/lib-network',
+    '@aily-project/lib-file',
+    '@aily-project/lib-json',
+    '@aily-project/lib-filesystem',
+    '@aily-project/lib-serial',
+  ],
+  jetson_agx_orin: [...portableFeatureLibraries, '@aily-project/lib-jetson-gpio', '@aily-project/lib-gstreamer'],
+  jetson_orin_nano: [...portableFeatureLibraries, '@aily-project/lib-jetson-gpio', '@aily-project/lib-gstreamer'],
+  jetson_orin_nx: [...portableFeatureLibraries, '@aily-project/lib-jetson-gpio', '@aily-project/lib-gstreamer'],
+  raspberrypi_0_2w: [
+    ...portableFeatureLibraries,
+    '@aily-project/lib-gpio',
+    '@aily-project/lib-gpiozero-devices',
+    '@aily-project/lib-rpi-i2c',
+    '@aily-project/lib-rpi-spi',
+    '@aily-project/lib-rpi-picamera2',
+  ],
+  raspberrypi_4b: [
+    ...portableFeatureLibraries,
+    '@aily-project/lib-gpio',
+    '@aily-project/lib-gpiozero-devices',
+    '@aily-project/lib-rpi-i2c',
+    '@aily-project/lib-rpi-spi',
+    '@aily-project/lib-rpi-picamera2',
+  ],
+  raspberrypi_5b: [
+    ...portableFeatureLibraries,
+    '@aily-project/lib-gpio',
+    '@aily-project/lib-gpiozero-devices',
+    '@aily-project/lib-rpi-i2c',
+    '@aily-project/lib-rpi-spi',
+    '@aily-project/lib-rpi-picamera2',
+  ],
+  walnutpi_2: [...portableFeatureLibraries, '@aily-project/lib-adafruit-blinka', '@aily-project/lib-gstreamer'],
+};
 
 const pythonFoundationLibraries = [
   '@aily-project/lib-core',
@@ -49,6 +92,7 @@ const cybercamTemplateLibraries = [
   '@aily-project/lib-vision',
   '@aily-project/lib-network',
   '@aily-project/lib-file',
+  '@aily-project/lib-json',
   '@aily-project/lib-filesystem',
   '@aily-project/lib-serial',
 ];
@@ -74,6 +118,14 @@ for (const [boardDirectory, connectors] of Object.entries(expectedConnectors)) {
     for (const packageName of pythonFoundationLibraries) {
       assert.equal(project.dependencies[packageName], '0.0.1');
     }
+    assert.deepEqual(
+      Object.keys(project.dependencies).filter(packageName => packageName.startsWith('@aily-project/lib-')),
+      [...pythonFoundationLibraries, ...templateLibraries[boardDirectory]],
+    );
+    assert.deepEqual(
+      Object.keys(project.dependencies).filter(packageName => packageName.startsWith('@aily-project/lib-')),
+      [...pythonFoundationLibraries, ...templateLibraries[boardDirectory]],
+    );
     assert.deepEqual(
       starter.blocks.blocks.map(block => block.type),
       ['python_start', 'python_forever'],
@@ -101,10 +153,6 @@ for (const boardDirectory of jetsonBoards) {
     assert.equal(project.dependencies[packageMetadata.name], '0.0.1');
     assert.deepEqual(readJson(boardDirectory, 'menu.json'), []);
     assert.ok(fs.readFileSync(path.join(repositoryRoot, boardDirectory, 'readme.md'), 'utf8').length > 0);
-    for (const packageName of linuxFeatureLibraries) {
-      assert.equal(project.dependencies[packageName], '0.0.1');
-    }
-
     assert.deepEqual(board.cameraConfig.supportedModels, ['usb-uvc']);
     assert.equal(new Set(board.digitalPins.map(([, value]) => value)).size, board.digitalPins.length);
     assert.deepEqual(

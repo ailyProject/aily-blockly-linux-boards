@@ -34,9 +34,11 @@
 
 ## Libraries and target requirements
 
-模板加载通用 CPython、视觉、网络、文件系统、摄像头、GPIO、串口与音频功能包。npm 板包不会在目标端安装 Python 包、修改 pinmux 或授予 `/dev/gpiochip*`、`/dev/ttyTHS*`、`/dev/i2c-*`、`/dev/spidev*` 权限。
+模板默认加载语言基础、文件/JSON、视觉、网络、系统、USB 摄像头、串口与音频库，并使用 `@aily-project/lib-jetson-gpio` 提供与 Orin 40-pin 匹配的 GPIO API，使用 `@aily-project/lib-gstreamer` 构建 Jetson 常见视频管线。
 
-`@aily-project/lib-gpio` 生成 gpiozero API，而 NVIDIA 默认提供 Jetson.GPIO/libgpiod；使用 GPIO 积木前必须在目标镜像上配置并验证兼容的 gpiozero pin factory/backend，或改用 Jetson.GPIO/libgpiod。BCM 编号兼容只保证编号语义，不代表自动安装了后端。
+`Jetson.GPIO` 仍要求正确的用户组/udev 权限；Orin Nano/NX 的 GPIO 复用还可能需要 Jetson-IO 或设备树配置。npm 板包不会安装目标端 Python/系统包、修改 pinmux 或授予设备权限。
+
+CUDA、TensorRT、VPI、PyTorch、jetson-utils、jetson-inference 与 jetson-stats 均受 JetPack/镜像版本约束，因此不随空白项目默认加载，用户可按目标环境按需添加。
 
 ## Carrier-board scope
 

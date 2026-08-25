@@ -16,7 +16,7 @@ The desktop application selects one of the connectors declared by `board.json`, 
 
 Like the Arduino UNO template's `lib-core-*` dependencies, the CyberCAM template explicitly installs its language foundation. Program structure comes from `@aily-project/lib-core`; logic, loops, math, text, and variables come from the matching `lib-core-*` packages; and date/time blocks come from `@aily-project/lib-datetime`.
 
-Portable vision, networking, file, and system operations come from `lib-vision`, `lib-network`, `lib-file`, and `lib-filesystem`. Board-specific peripherals are split between `lib-cybercam`, `lib-cybercam-gpio`, `lib-cybercam-cv`, and `lib-serial`. All template packages currently use version `0.0.1`.
+Portable vision, networking, file, JSON, and system operations come from `lib-vision`, `lib-network`, `lib-file`, `lib-json`, and `lib-filesystem`. Board-specific peripherals are split between `lib-cybercam`, `lib-cybercam-gpio`, `lib-cybercam-cv`, and `lib-serial`. All template packages currently use version `0.0.1`.
 
 The starter program uses `python_start` and `python_forever` from `lib-core`. VID/PID `1209:abd1` are retained for serial discovery only; SSH and serial remain the two connectors declared by `board.json`.
 

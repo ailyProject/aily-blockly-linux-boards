@@ -32,12 +32,13 @@ Raspberry Pi Zero 2 W Linux Python 板卡包，面向集成 BCM2710A1 与 512MB 
 
 ## Libraries
 
-模板安装以下 0.0.1 功能包：
+模板默认安装以下 0.0.1 功能包：
 
-- 通用 CPython：`@aily-project/lib-core`、`lib-vision`、`lib-network`、`lib-filesystem`
-- Linux 硬件：`@aily-project/lib-camera`、`lib-gpio`、`lib-serial`、`lib-audio`
+- 语言基础：`lib-core`、`lib-core-logic`、`lib-core-loop`、`lib-core-math`、`lib-core-text`、`lib-core-variables`、`lib-datetime`
+- 通用能力：`lib-file`、`lib-json`、`lib-vision`、`lib-network`、`lib-filesystem`、`lib-camera`、`lib-serial`、`lib-audio`
+- 树莓派硬件：`lib-gpio`、`lib-gpiozero-devices`、`lib-rpi-i2c`、`lib-rpi-spi`、`lib-rpi-picamera2`
 
-Raspberry Pi Zero 2 W 使用新的 `broadcom:bcm2710a1:raspberrypi_0_2w` 类型；配套库需要加入该类型的兼容声明后，才能在库管理器中按板卡筛选显示。
+I²C、SPI、CSI 相机和 GPIO 仍需在 Raspberry Pi OS 中启用相应接口并配置设备权限。Build HAT、Sense HAT、IMX500、Hailo 和 AI 框架属于外设/版本敏感能力，不作为每个新项目的默认依赖，可按需添加。
 
 ## Sources
 

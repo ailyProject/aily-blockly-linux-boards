@@ -13,12 +13,15 @@
     "@aily-project/lib-core-text": "0.0.1",
     "@aily-project/lib-core-variables": "0.0.1",
     "@aily-project/lib-datetime": "0.0.1",
+    "@aily-project/lib-file": "0.0.1",
+    "@aily-project/lib-json": "0.0.1",
     "@aily-project/lib-vision": "0.0.1",
     "@aily-project/lib-network": "0.0.1",
     "@aily-project/lib-filesystem": "0.0.1",
     "@aily-project/lib-camera": "0.0.1",
-    "@aily-project/lib-gpio": "0.0.1",
     "@aily-project/lib-serial": "0.0.1",
-    "@aily-project/lib-audio": "0.0.1"
+    "@aily-project/lib-audio": "0.0.1",
+    "@aily-project/lib-jetson-gpio": "0.0.1",
+    "@aily-project/lib-gstreamer": "0.0.1"
   }
 }

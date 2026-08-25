@@ -35,9 +35,9 @@ UART、I²C 和 SPI 复用功能需要先按官方文档使用 `set-device enabl
 
 ## 模板依赖
 
-新项目使用当前拆分库：`@aily-project/lib-core`、`lib-vision`、`lib-network`、`lib-filesystem`、`lib-camera`、`lib-gpio`、`lib-serial` 和 `lib-audio`，版本均为 `0.0.1`。
+新项目默认加载语言基础、文件/JSON、视觉、网络、系统、摄像头、串口、音频与 GStreamer 库，GPIO/总线入口改用 WalnutPi 官方 Python 教程采用的 `@aily-project/lib-adafruit-blinka`，不再默认加载树莓派导向的 gpiozero 通用库。版本均为 `0.0.1`。
 
-注意：板卡元数据的物理针脚编号已经按 WalnutPi 官方接口校正，但当前通用 `@aily-project/lib-gpio` 生成器使用 `gpiozero` 数字针脚接口；它与 WalnutPi Physical 编号的实际兼容性尚未得到验证。官方 Python 示例使用 Blinka（`board`、`digitalio`、`pwmio`），C 示例使用 `gpioc`。在配套库完成适配前，不应把元数据校正等同于 GPIO 积木已通过实机验证。
+Blinka 通过 `board`、`digitalio`、`pwmio` 和 `busio` 映射 WalnutPi 引脚；UART、I²C、SPI 和 PWM 的复用设置仍需按官方文档完成。模板只提供积木资产，不会修改 `set-device`、设备权限或系统包。
 
 ## 官方资料
 

@@ -19,6 +19,7 @@
     "@aily-project/lib-vision": "0.0.1",
     "@aily-project/lib-network": "0.0.1",
     "@aily-project/lib-file": "0.0.1",
+    "@aily-project/lib-json": "0.0.1",
     "@aily-project/lib-filesystem": "0.0.1",
     "@aily-project/lib-serial": "0.0.1"
   }
