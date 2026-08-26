@@ -6,3 +6,7 @@ Thumbs.db
 .temp/
 .idea/
 .vscode/
+boards-python.json
+boards-python-ai.json
+boards-python-index.json
+*/info.json

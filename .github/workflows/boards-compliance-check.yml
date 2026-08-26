@@ -1,0 +1,189 @@
+name: Boards Compliance Check
+
+on:
+  pull_request:
+    branches: [main, deploy]
+    paths:
+      - 'package.json'
+      - 'test/**'
+      - '*/package.json'
+      - '*/template/**'
+      - '*/board.json'
+      - '*/board.webp'
+      - '*/pinmap.webp'
+      - '*/menu.json'
+      - '*/i18n/**'
+      - '*/readme.md'
+      - '.scripts/validate-boards-compliance.js'
+      - '.scripts/genjson.js'
+      - '.scripts/genjson-ai.js'
+      - '.scripts/generate-info.js'
+      - '.scripts/generate-boards-index.js'
+      - '.github/workflows/boards-compliance-check.yml'
+      - '.github/workflows/deploy.yml'
+  push:
+    branches: [main, deploy]
+    paths:
+      - 'package.json'
+      - 'test/**'
+      - '*/package.json'
+      - '*/template/**'
+      - '*/board.json'
+      - '*/board.webp'
+      - '*/pinmap.webp'
+      - '*/menu.json'
+      - '*/i18n/**'
+      - '*/readme.md'
+      - '.scripts/validate-boards-compliance.js'
+      - '.scripts/genjson.js'
+      - '.scripts/genjson-ai.js'
+      - '.scripts/generate-info.js'
+      - '.scripts/generate-boards-index.js'
+      - '.github/workflows/boards-compliance-check.yml'
+      - '.github/workflows/deploy.yml'
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  validate-boards:
+    runs-on: ubuntu-latest
+    name: 验证 Linux 开发板配置规范
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: 设置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 运行仓库测试
+        id: tests
+        continue-on-error: true
+        run: npm test
+
+      - name: 验证全部开发板
+        id: validation
+        continue-on-error: true
+        run: node .scripts/validate-boards-compliance.js --all
+
+      - name: 验证目录生成链
+        id: catalogs
+        continue-on-error: true
+        run: |
+          node .scripts/genjson.js
+          node .scripts/genjson-ai.js
+          node .scripts/generate-info.js --all
+          node .scripts/generate-boards-index.js
+
+      - name: 在 PR 中评论检测结果
+        if: github.event_name == 'pull_request' && always()
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ github.token }}
+          retries: 3
+          retry-exempt-status-codes: 400,401,403,404,422
+          script: |
+            console.log('🔍 开始 PR 评论操作...');
+
+            try {
+              const { data: comments } = await github.rest.issues.listComments({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+              });
+
+              const botComment = comments.find(comment =>
+                comment.user.login === 'github-actions[bot]' &&
+                comment.body.includes('🤖 Linux 开发板规范检测')
+              );
+
+              const testsPassed = '${{ steps.tests.outcome }}' === 'success';
+              const validationPassed = '${{ steps.validation.outcome }}' === 'success';
+              const catalogsPassed = '${{ steps.catalogs.outcome }}' === 'success';
+              const passed = testsPassed && validationPassed && catalogsPassed;
+              const statusIcon = passed ? '✅' : '❌';
+              const statusText = passed ? '通过检测' : '检测失败';
+
+              let comment = `## 🤖 Linux 开发板规范检测 ${statusText} ${statusIcon}\n\n`;
+              comment += `- 仓库测试: ${testsPassed ? '✅' : '❌'}\n`;
+              comment += `- 全部板卡合规检查: ${validationPassed ? '✅' : '❌'}\n`;
+              comment += `- 目录生成链: ${catalogsPassed ? '✅' : '❌'}\n\n`;
+              comment += '📊 **详细报告**: 查看本次 [Actions 运行结果](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})\n\n';
+
+              if (passed) {
+                comment += '🎉 所有变更均符合当前 Linux 开发板规范。\n\n';
+                comment += '**主要检测项**:\n';
+                comment += '- npm 包名、版本与基础字段\n';
+                comment += '- Linux/Python core、mode 与 connector 契约\n';
+                comment += '- Template 中唯一板包依赖、名称及版本\n';
+              } else {
+                comment += '⚠️ 请查看 Actions 日志中的失败项，修复后重新提交。\n';
+              }
+
+              comment += '\n**本地检测**:\n';
+              comment += '```bash\n';
+              comment += 'npm test\n';
+              comment += 'node .scripts/validate-boards-compliance.js --changed\n';
+              comment += 'node .scripts/validate-boards-compliance.js <开发板名>\n';
+              comment += 'node .scripts/validate-boards-compliance.js --all\n';
+              comment += '```\n\n';
+              comment += '---\n';
+              comment += '*检测由 [.scripts/validate-boards-compliance.js](https://github.com/${{ github.repository }}/blob/${{ github.sha }}/.scripts/validate-boards-compliance.js) 完成 | 运行 ID: ${{ github.run_id }}*';
+
+              if (botComment) {
+                await github.rest.issues.updateComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  comment_id: botComment.id,
+                  body: comment,
+                });
+                console.log('✅ 已更新现有检测评论');
+              } else {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: context.issue.number,
+                  body: comment,
+                });
+                console.log('✅ 已添加新的检测评论');
+              }
+            } catch (error) {
+              console.error('❌ 评论操作失败:', error.message);
+              console.log('💡 检测结果仍可在 Actions 页面查看');
+            }
+
+      - name: 生成统计报告
+        if: github.event_name == 'push' && always()
+        run: |
+          node .scripts/validate-boards-compliance.js --all > boards-report.txt || true
+          cat boards-report.txt
+
+      - name: 上传统计报告
+        if: github.event_name == 'push' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: boards-compliance-report
+          path: boards-report.txt
+          retention-days: 30
+
+      - name: 汇总检测状态
+        if: always()
+        shell: bash
+        run: |
+          if [[ '${{ steps.tests.outcome }}' != 'success' || '${{ steps.validation.outcome }}' != 'success' || '${{ steps.catalogs.outcome }}' != 'success' ]]; then
+            echo '💥 Linux 开发板规范检测失败，请查看上方日志并修复问题。'
+            exit 1
+          fi
+          echo '🎉 所有 Linux 开发板检查均已通过。'
