@@ -765,6 +765,7 @@ jobs:
             cat /tmp/notify_response_2.txt || true
           fi
 
+
   upload-changes-img:
     needs:
       - validate
