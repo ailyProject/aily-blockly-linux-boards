@@ -79,8 +79,8 @@ jobs:
               echo "RustFS is optional, but a partial credential configuration is not allowed."
               exit 1
             fi
-            if ! valid_prefix "$RUSTFS_IMG_TARGET" || ! valid_prefix "$RUSTFS_TARGET"; then
-              echo "Configured RustFS uploads require non-empty Linux-specific RUSTFS_IMG_TARGET and RUSTFS_TARGET prefixes."
+            if ! valid_prefix "$RUSTFS_IMG_TARGET"; then
+              echo "Configured RustFS uploads require a non-empty Linux-specific RUSTFS_IMG_TARGET prefix."
               exit 1
             fi
           fi
