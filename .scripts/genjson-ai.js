@@ -103,7 +103,7 @@ async function main() {
     return 0;
   });
 
-  const outputPath = path.join(currentDir, 'boards-python-ai.json');
+  const outputPath = path.join(currentDir, 'boards-linux-ai.json');
   await fsp.writeFile(outputPath, JSON.stringify(libraries), 'utf8');
   console.log(`成功将${libraries.length}个库的信息写入到${outputPath}`);
 }

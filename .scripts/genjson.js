@@ -153,7 +153,7 @@ async function main() {
     return 0;
   });
 
-  const outputPath = path.join(currentDir, 'boards-python.json');
+  const outputPath = path.join(currentDir, 'boards-linux.json');
   await fsp.writeFile(outputPath, JSON.stringify(libraries, null, 2), 'utf8');
   console.log(`成功将${libraries.length}个库的信息写入到${outputPath}`);
 }

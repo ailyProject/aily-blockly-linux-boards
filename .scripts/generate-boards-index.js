@@ -1,5 +1,5 @@
 /**
- * 从各开发板目录的 info.json 生成 boards-python-index.json。
+ * 从各开发板目录的 info.json 生成 boards-linux-index.json。
  * 使用方法: node generate-boards-index.js
  */
 
@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 
 const BOARDS_DIR = path.join(__dirname, '..');
-const OUTPUT_FILE = path.join(BOARDS_DIR, 'boards-python-index.json');
+const OUTPUT_FILE = path.join(BOARDS_DIR, 'boards-linux-index.json');
 const EXCLUDE_DIRS = [
   'node_modules',
   '.git',

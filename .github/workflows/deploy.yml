@@ -1077,38 +1077,38 @@ jobs:
       - name: Generate info.json for all boards
         run: node .scripts/generate-info.js --all
 
-      - name: Generate boards-python-index.json
+      - name: Generate boards-linux-index.json
         run: node .scripts/generate-boards-index.js
 
       - name: Check if JSON file exists
         run: |
-          if [ -f "./boards-python.json" ]; then
-            echo "boards-python.json exists"
-            cat ./boards-python.json | head -n 10
+          if [ -f "./boards-linux.json" ]; then
+            echo "boards-linux.json exists"
+            cat ./boards-linux.json | head -n 10
           else
-            echo "boards-python.json does not exist"
+            echo "boards-linux.json does not exist"
             ls -la
             exit 1
           fi
 
-      - name: Check if boards-python-index.json file exists
+      - name: Check if boards-linux-index.json file exists
         run: |
-          if [ -f "./boards-python-index.json" ]; then
-            echo "boards-python-index.json exists"
-            cat ./boards-python-index.json | head -n 10
+          if [ -f "./boards-linux-index.json" ]; then
+            echo "boards-linux-index.json exists"
+            cat ./boards-linux-index.json | head -n 10
           else
-            echo "boards-python-index.json does not exist"
+            echo "boards-linux-index.json does not exist"
             ls -la
             exit 1
           fi
 
-      - name: Check if boards-python-ai.json file exists
+      - name: Check if boards-linux-ai.json file exists
         run: |
-          if [ -f "./boards-python-ai.json" ]; then
-            echo "boards-python-ai.json exists"
-            cat ./boards-python-ai.json | head -n 10
+          if [ -f "./boards-linux-ai.json" ]; then
+            echo "boards-linux-ai.json exists"
+            cat ./boards-linux-ai.json | head -n 10
           else
-            echo "boards-python-ai.json does not exist"
+            echo "boards-linux-ai.json does not exist"
             ls -la
             exit 1
           fi
@@ -1155,16 +1155,16 @@ jobs:
             PREFIX="${PREFIX}/"
           fi
 
-          for file in boards-python.json boards-python-index.json boards-python-ai.json; do
+          for file in boards-linux.json boards-linux-index.json boards-linux-ai.json; do
             retry_with_backoff 3 3 aws --endpoint-url "$RUSTFS_ENDPOINT" s3 cp "$file" "s3://${RUSTFS_BUCKET}/${PREFIX}${file}" --no-progress
           done
 
       - name: Prepare R2 Upload
         run: |
           mkdir -p r2_json
-          cp boards-python.json r2_json/
-          cp boards-python-index.json r2_json/
-          cp boards-python-ai.json r2_json/
+          cp boards-linux.json r2_json/
+          cp boards-linux-index.json r2_json/
+          cp boards-linux-ai.json r2_json/
 
       - name: Upload boards JSON files to R2
         env:

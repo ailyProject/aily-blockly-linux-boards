@@ -33,8 +33,8 @@ Python 开发板包，给 aily Blockly 使用。这不是 Arduino 板卡仓库�
 npm test
 ```
 
-正式用户仍然只从远程 `boards-python.json` + npm 获取板卡。本仓库发布后需要同步：
+正式用户仍然只从远程 `boards-linux.json` + npm 获取板卡。本仓库发布后需要同步：
 
 1. npm 包
-2. 远程 `boards-python.json` 目录条目
+2. 远程 `boards-linux.json` 目录条目
 3. 远程 `imgs/boards/*.webp`
