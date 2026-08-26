@@ -177,8 +177,8 @@ function generateBoardInfo(dirName, pkg, boardJson) {
 
   return {
     $schema: 'board-info-schema',
-    name: pkg.name.replace('@aily-project/', ''),
-    displayName: pkg.nickname || boardJson.name || pkg.name.replace('@aily-project/', ''),
+    name: pkg.name.replace('@aily-project-linux/', ''),
+    displayName: pkg.nickname || boardJson.name || pkg.name.replace('@aily-project-linux/', ''),
     brand: pkg.brand || '',
     type: 'board',
     mcu: getSocProfile(boardJson.type),
