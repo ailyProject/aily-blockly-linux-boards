@@ -1,5 +1,5 @@
 {
-  "name": "@aily-project/board-raspberrypi_4b",
+  "name": "@aily-project-linux/board-raspberrypi_4b",
   "nickname": "Raspberry Pi 4B",
   "version": "0.0.1",
   "description": "Raspberry Pi 4B BCM2711 Linux board for Python Blockly over SSH. Uses CPython on Raspberry Pi OS.",

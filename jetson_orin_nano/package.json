@@ -1,5 +1,5 @@
 {
-  "name": "@aily-project/board-jetson_orin_nano",
+  "name": "@aily-project-linux/board-jetson_orin_nano",
   "nickname": "NVIDIA Jetson Orin Nano",
   "version": "0.0.1",
   "description": "NVIDIA Jetson Orin Nano Developer Kit on the P3768 reference carrier for Python Blockly over SSH with Jetson Linux.",

@@ -1,5 +1,5 @@
 {
-  "name": "@aily-project/board-jetson_agx_orin",
+  "name": "@aily-project-linux/board-jetson_agx_orin",
   "nickname": "NVIDIA Jetson AGX Orin",
   "version": "0.0.1",
   "description": "NVIDIA Jetson AGX Orin 32GB/64GB Developer Kit on the P3737 reference carrier for Python Blockly over SSH with Jetson Linux.",

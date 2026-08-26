@@ -22,79 +22,79 @@ const jetsonBoards = [
 ];
 
 const portableFeatureLibraries = [
-  '@aily-project/lib-file',
-  '@aily-project/lib-json',
-  '@aily-project/lib-vision',
-  '@aily-project/lib-network',
-  '@aily-project/lib-filesystem',
-  '@aily-project/lib-camera',
-  '@aily-project/lib-serial',
-  '@aily-project/lib-audio',
+  '@aily-project-linux/lib-file',
+  '@aily-project-linux/lib-json',
+  '@aily-project-linux/lib-vision',
+  '@aily-project-linux/lib-network',
+  '@aily-project-linux/lib-filesystem',
+  '@aily-project-linux/lib-camera',
+  '@aily-project-linux/lib-serial',
+  '@aily-project-linux/lib-audio',
 ];
 
 const templateLibraries = {
   cybercam: [
-    '@aily-project/lib-cybercam',
-    '@aily-project/lib-cybercam-cv',
-    '@aily-project/lib-cybercam-gpio',
-    '@aily-project/lib-vision',
-    '@aily-project/lib-network',
-    '@aily-project/lib-file',
-    '@aily-project/lib-json',
-    '@aily-project/lib-filesystem',
-    '@aily-project/lib-serial',
+    '@aily-project-linux/lib-cybercam',
+    '@aily-project-linux/lib-cybercam-cv',
+    '@aily-project-linux/lib-cybercam-gpio',
+    '@aily-project-linux/lib-vision',
+    '@aily-project-linux/lib-network',
+    '@aily-project-linux/lib-file',
+    '@aily-project-linux/lib-json',
+    '@aily-project-linux/lib-filesystem',
+    '@aily-project-linux/lib-serial',
   ],
-  jetson_agx_orin: [...portableFeatureLibraries, '@aily-project/lib-jetson-gpio', '@aily-project/lib-gstreamer'],
-  jetson_orin_nano: [...portableFeatureLibraries, '@aily-project/lib-jetson-gpio', '@aily-project/lib-gstreamer'],
-  jetson_orin_nx: [...portableFeatureLibraries, '@aily-project/lib-jetson-gpio', '@aily-project/lib-gstreamer'],
+  jetson_agx_orin: [...portableFeatureLibraries, '@aily-project-linux/lib-jetson-gpio', '@aily-project-linux/lib-gstreamer'],
+  jetson_orin_nano: [...portableFeatureLibraries, '@aily-project-linux/lib-jetson-gpio', '@aily-project-linux/lib-gstreamer'],
+  jetson_orin_nx: [...portableFeatureLibraries, '@aily-project-linux/lib-jetson-gpio', '@aily-project-linux/lib-gstreamer'],
   raspberrypi_0_2w: [
     ...portableFeatureLibraries,
-    '@aily-project/lib-gpio',
-    '@aily-project/lib-gpiozero-devices',
-    '@aily-project/lib-rpi-i2c',
-    '@aily-project/lib-rpi-spi',
-    '@aily-project/lib-rpi-picamera2',
+    '@aily-project-linux/lib-gpio',
+    '@aily-project-linux/lib-gpiozero-devices',
+    '@aily-project-linux/lib-rpi-i2c',
+    '@aily-project-linux/lib-rpi-spi',
+    '@aily-project-linux/lib-rpi-picamera2',
   ],
   raspberrypi_4b: [
     ...portableFeatureLibraries,
-    '@aily-project/lib-gpio',
-    '@aily-project/lib-gpiozero-devices',
-    '@aily-project/lib-rpi-i2c',
-    '@aily-project/lib-rpi-spi',
-    '@aily-project/lib-rpi-picamera2',
+    '@aily-project-linux/lib-gpio',
+    '@aily-project-linux/lib-gpiozero-devices',
+    '@aily-project-linux/lib-rpi-i2c',
+    '@aily-project-linux/lib-rpi-spi',
+    '@aily-project-linux/lib-rpi-picamera2',
   ],
   raspberrypi_5b: [
     ...portableFeatureLibraries,
-    '@aily-project/lib-gpio',
-    '@aily-project/lib-gpiozero-devices',
-    '@aily-project/lib-rpi-i2c',
-    '@aily-project/lib-rpi-spi',
-    '@aily-project/lib-rpi-picamera2',
+    '@aily-project-linux/lib-gpio',
+    '@aily-project-linux/lib-gpiozero-devices',
+    '@aily-project-linux/lib-rpi-i2c',
+    '@aily-project-linux/lib-rpi-spi',
+    '@aily-project-linux/lib-rpi-picamera2',
   ],
-  walnutpi_2: [...portableFeatureLibraries, '@aily-project/lib-adafruit-blinka', '@aily-project/lib-gstreamer'],
+  walnutpi_2: [...portableFeatureLibraries, '@aily-project-linux/lib-adafruit-blinka', '@aily-project-linux/lib-gstreamer'],
 };
 
 const pythonFoundationLibraries = [
-  '@aily-project/lib-core',
-  '@aily-project/lib-core-logic',
-  '@aily-project/lib-core-loop',
-  '@aily-project/lib-core-math',
-  '@aily-project/lib-core-text',
-  '@aily-project/lib-core-variables',
-  '@aily-project/lib-datetime',
+  '@aily-project-linux/lib-core',
+  '@aily-project-linux/lib-core-logic',
+  '@aily-project-linux/lib-core-loop',
+  '@aily-project-linux/lib-core-math',
+  '@aily-project-linux/lib-core-text',
+  '@aily-project-linux/lib-core-variables',
+  '@aily-project-linux/lib-datetime',
 ];
 
 const cybercamTemplateLibraries = [
   ...pythonFoundationLibraries,
-  '@aily-project/lib-cybercam',
-  '@aily-project/lib-cybercam-cv',
-  '@aily-project/lib-cybercam-gpio',
-  '@aily-project/lib-vision',
-  '@aily-project/lib-network',
-  '@aily-project/lib-file',
-  '@aily-project/lib-json',
-  '@aily-project/lib-filesystem',
-  '@aily-project/lib-serial',
+  '@aily-project-linux/lib-cybercam',
+  '@aily-project-linux/lib-cybercam-cv',
+  '@aily-project-linux/lib-cybercam-gpio',
+  '@aily-project-linux/lib-vision',
+  '@aily-project-linux/lib-network',
+  '@aily-project-linux/lib-file',
+  '@aily-project-linux/lib-json',
+  '@aily-project-linux/lib-filesystem',
+  '@aily-project-linux/lib-serial',
 ];
 
 function readJson(...segments) {
@@ -119,11 +119,11 @@ for (const [boardDirectory, connectors] of Object.entries(expectedConnectors)) {
       assert.equal(project.dependencies[packageName], '0.0.1');
     }
     assert.deepEqual(
-      Object.keys(project.dependencies).filter(packageName => packageName.startsWith('@aily-project/lib-')),
+      Object.keys(project.dependencies).filter(packageName => packageName.startsWith('@aily-project-linux/lib-')),
       [...pythonFoundationLibraries, ...templateLibraries[boardDirectory]],
     );
     assert.deepEqual(
-      Object.keys(project.dependencies).filter(packageName => packageName.startsWith('@aily-project/lib-')),
+      Object.keys(project.dependencies).filter(packageName => packageName.startsWith('@aily-project-linux/lib-')),
       [...pythonFoundationLibraries, ...templateLibraries[boardDirectory]],
     );
     assert.deepEqual(
@@ -148,7 +148,7 @@ for (const boardDirectory of jetsonBoards) {
 
     assert.match(board.type, /^nvidia:tegra234:jetson_/);
     assert.equal(packageMetadata.nickname, board.name);
-    assert.equal(packageMetadata.name, `@aily-project/board-${boardDirectory}`);
+    assert.equal(packageMetadata.name, `@aily-project-linux/board-${boardDirectory}`);
     assert.equal(project.board, board.name);
     assert.equal(project.dependencies[packageMetadata.name], '0.0.1');
     assert.deepEqual(readJson(boardDirectory, 'menu.json'), []);

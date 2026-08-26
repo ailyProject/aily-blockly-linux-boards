@@ -1,5 +1,5 @@
 {
-  "name": "@aily-project/board-raspberrypi_0_2w",
+  "name": "@aily-project-linux/board-raspberrypi_0_2w",
   "nickname": "Raspberry Pi Zero 2 W",
   "version": "0.0.1",
   "description": "Raspberry Pi Zero 2 W BCM2710A1 Linux board for Python Blockly over SSH. Uses CPython on Raspberry Pi OS.",

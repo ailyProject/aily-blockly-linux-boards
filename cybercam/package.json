@@ -1,5 +1,5 @@
 {
-  "name": "@aily-project/board-cybercam",
+  "name": "@aily-project-linux/board-cybercam",
   "nickname": "CyberCAM",
   "version": "0.0.1",
   "description": "01Studio CyberCAM is a Python-programmable K230 AI camera with a 6 TOPS KPU, a 2.4-inch flip touchscreen, dual-band Wi-Fi 6, Bluetooth 5.0, a camera, microphones, speaker, IMU, GPIO, and onboard peripherals.",

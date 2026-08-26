@@ -1,5 +1,5 @@
 {
-  "name": "@aily-project/board-walnutpi_2",
+  "name": "@aily-project-linux/board-walnutpi_2",
   "nickname": "WalnutPi 2B",
   "version": "0.0.1",
   "description": "WalnutPi 2B Allwinner T527 Linux board for Python Blockly over SSH.",

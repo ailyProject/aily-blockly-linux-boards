@@ -1,5 +1,5 @@
 {
-  "name": "@aily-project/board-jetson_orin_nx",
+  "name": "@aily-project-linux/board-jetson_orin_nx",
   "nickname": "NVIDIA Jetson Orin NX",
   "version": "0.0.1",
   "description": "NVIDIA Jetson Orin NX 8GB/16GB module on the P3768 reference carrier for Python Blockly over SSH with Jetson Linux.",
