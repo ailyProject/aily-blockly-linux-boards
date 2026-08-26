@@ -278,8 +278,8 @@ jobs:
       - name: Notify CN npm registry cache bump
         if: steps.check-update-all.outputs.should_skip != 'true' && steps.check-pkg.outputs.has_package == 'true'
         env:
-          NOTIFY_URL: ${{ secrets.NOTIFY_URL }}
-          NOTIFY_TOKEN: ${{ secrets.NOTIFY_TOKEN }}
+          NOTIFY_URL: ${{ secrets.CN_LINUX_NOTIFY_URL }}
+          NOTIFY_TOKEN: ${{ secrets.CN_LINUX_NOTIFY_TOKEN }}
         run: |
           if [ -z "$NOTIFY_URL" ] || [ -z "$NOTIFY_TOKEN" ]; then
             echo "CN npm registry notify secrets not set, skipping."
@@ -418,8 +418,8 @@ jobs:
       - name: Notify EU npm registry cache bump
         if: steps.check-update-all.outputs.should_skip != 'true' && steps.check-pkg.outputs.has_package == 'true'
         env:
-          NOTIFY_URL: ${{ secrets.NOTIFY_URL_2 }}
-          NOTIFY_TOKEN: ${{ secrets.NOTIFY_TOKEN_2 }}
+          NOTIFY_URL: ${{ secrets.EU_LINUX_NOTIFY_URL }}
+          NOTIFY_TOKEN: ${{ secrets.EU_LINUX_NOTIFY_TOKEN }}
         run: |
           if [ -z "$NOTIFY_URL" ] || [ -z "$NOTIFY_TOKEN" ]; then
             echo "EU npm registry notify secrets not set, skipping."
@@ -589,8 +589,8 @@ jobs:
       - name: Notify CN npm registry cache bump
         if: steps.check-update-all.outputs.should_run == 'true'
         env:
-          NOTIFY_URL: ${{ secrets.NOTIFY_URL }}
-          NOTIFY_TOKEN: ${{ secrets.NOTIFY_TOKEN }}
+          NOTIFY_URL: ${{ secrets.CN_LINUX_NOTIFY_URL }}
+          NOTIFY_TOKEN: ${{ secrets.CN_LINUX_NOTIFY_TOKEN }}
         run: |
           if [ -z "$NOTIFY_URL" ] || [ -z "$NOTIFY_TOKEN" ]; then
             echo "CN npm registry notify secrets not set, skipping."
@@ -740,8 +740,8 @@ jobs:
       - name: Notify EU npm registry cache bump
         if: steps.check-update-all.outputs.should_run == 'true'
         env:
-          NOTIFY_URL: ${{ secrets.NOTIFY_URL_2 }}
-          NOTIFY_TOKEN: ${{ secrets.NOTIFY_TOKEN_2 }}
+          NOTIFY_URL: ${{ secrets.EU_LINUX_NOTIFY_URL }}
+          NOTIFY_TOKEN: ${{ secrets.EU_LINUX_NOTIFY_TOKEN }}
         run: |
           if [ -z "$NOTIFY_URL" ] || [ -z "$NOTIFY_TOKEN" ]; then
             echo "EU npm registry notify secrets not set, skipping."
