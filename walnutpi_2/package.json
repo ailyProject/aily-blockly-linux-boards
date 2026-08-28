@@ -14,7 +14,7 @@
   "description_pt": "Placa Linux WalnutPi 2B com Allwinner T527 para Python Blockly via SSH.",
   "description_ru": "Linux-плата WalnutPi 2B на Allwinner T527 для Python Blockly через SSH.",
   "description_ar": "لوحة WalnutPi 2B Linux بمعالج Allwinner T527 لتشغيل Python Blockly عبر SSH.",
-  "brand": "WalnutPi",
+  "brand": "01Studio",
   "url": "https://wiki.walnutpi.com/docs/walnutpi_2/",
   "keywords": [
     "aily",
@@ -27,7 +27,7 @@
     "Python",
     "SSH"
   ],
-  "author": "WalnutPi",
+  "author": "01Studio",
   "state": "todo",
   "license": "MIT"
 }
