@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 
 const repositoryRoot = path.resolve(__dirname, '..');
 const expectedConnectors = {
@@ -100,6 +101,22 @@ const cybercamTemplateLibraries = [
 function readJson(...segments) {
   return JSON.parse(fs.readFileSync(path.join(repositoryRoot, ...segments), 'utf8'));
 }
+
+test('repository scripts support the Linux npm scope', () => {
+  assert.doesNotThrow(() => execFileSync(
+    process.execPath,
+    ['.scripts/validate-boards-compliance.js', 'cybercam'],
+    { cwd: repositoryRoot, stdio: 'pipe' },
+  ));
+
+  const infoPreview = execFileSync(
+    process.execPath,
+    ['.scripts/generate-info.js', '--all', '--dry-run', 'cybercam'],
+    { cwd: repositoryRoot, encoding: 'utf8' },
+  );
+  assert.match(infoPreview, /"name": "board-cybercam"/);
+  assert.doesNotMatch(infoPreview, /"name": "@aily-project-linux\//);
+});
 
 for (const [boardDirectory, connectors] of Object.entries(expectedConnectors)) {
   test(`${boardDirectory} uses the compact Python board metadata contract`, () => {

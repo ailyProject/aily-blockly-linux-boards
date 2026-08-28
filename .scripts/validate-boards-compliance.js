@@ -226,9 +226,9 @@ class BoardValidator {
 
   checkBasicFields(boardName, boardPackage) {
     console.log('\n📋 检测 npm 包基础字段...');
-    const expectedPackageName = `@aily-project/board-${boardName}`;
+    const expectedPackageName = `@aily-project-linux/board-${boardName}`;
     const requiredFields = [
-      { field: 'name', pattern: /^@aily-project\/board-[a-z0-9][a-z0-9_-]*$/ },
+      { field: 'name', pattern: /^@aily-project-linux\/board-[a-z0-9][a-z0-9_-]*$/ },
       { field: 'version', pattern: /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/ },
       { field: 'description' },
       { field: 'nickname' },
@@ -294,7 +294,7 @@ class BoardValidator {
     }
 
     for (const [dependency, version] of Object.entries(boardPackage.boardDependencies)) {
-      if (dependency.startsWith('@aily-project/sdk-') && version !== boardPackage.version) {
+      if (dependency.startsWith('@aily-project-linux/sdk-') && version !== boardPackage.version) {
         this.addIssue('warning', 'SDK版本', boardName, `SDK版本不匹配: ${dependency} board(${boardPackage.version}) != sdk(${version})`, `将 ${dependency} 版本更新为 "${boardPackage.version}"`);
         console.log(`  ⚠️  SDK版本不匹配: ${dependency}@${version}`);
       }
@@ -310,7 +310,7 @@ class BoardValidator {
       return;
     }
 
-    const boardDependencies = Object.keys(dependencies).filter(dependency => dependency.startsWith('@aily-project/board-'));
+    const boardDependencies = Object.keys(dependencies).filter(dependency => dependency.startsWith('@aily-project-linux/board-'));
     const expectedDependency = boardPackage.name;
     const expectedVersion = boardPackage.version;
 
