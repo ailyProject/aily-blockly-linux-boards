@@ -30,6 +30,8 @@ const directoryOrder = [
   'raspberrypi_4b',
   'raspberrypi_0_2w',
   'walnutpi_2',
+  'microduck',
+  'radxa_zero_3w',
 ];
 
 async function pathExists(filePath) {

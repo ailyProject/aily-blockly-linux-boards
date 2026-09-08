@@ -1,0 +1,23 @@
+{
+  "name": "@aily-project-linux/board-radxa_zero_3w",
+  "nickname": "Radxa ZERO 3W",
+  "version": "0.0.1",
+  "description": "Radxa ZERO 3W RK3566 Linux board package for Python Blockly over SSH. Hardware adaptation is pending.",
+  "description_en": "Radxa ZERO 3W RK3566 Linux board package for Python Blockly over SSH. Hardware adaptation is pending.",
+  "description_zh_cn": "Radxa ZERO 3W（RK3566）Linux 开发板包，通过 SSH 运行 Python Blockly；硬件适配待完成。",
+  "description_zh_hk": "Radxa ZERO 3W（RK3566）Linux 開發板套件，透過 SSH 執行 Python Blockly；硬件適配待完成。",
+  "description_ja": "SSH 経由で Python Blockly を実行する Radxa ZERO 3W（RK3566）Linux ボードパッケージです。ハードウェア対応は未完了です。",
+  "description_ko": "SSH로 Python Blockly를 실행하는 Radxa ZERO 3W(RK3566) Linux 보드 패키지입니다. 하드웨어 지원은 준비 중입니다.",
+  "description_de": "Linux-Boardpaket für Radxa ZERO 3W (RK3566) und Python Blockly über SSH. Die Hardwareanpassung steht noch aus.",
+  "description_fr": "Paquet pour la carte Linux Radxa ZERO 3W (RK3566) et Python Blockly via SSH. L’adaptation matérielle reste à réaliser.",
+  "description_es": "Paquete para la placa Linux Radxa ZERO 3W (RK3566) y Python Blockly por SSH. La adaptación del hardware está pendiente.",
+  "description_pt": "Pacote para a placa Linux Radxa ZERO 3W (RK3566) e Python Blockly via SSH. A adaptação de hardware está pendente.",
+  "description_ru": "Пакет платы Linux Radxa ZERO 3W (RK3566) для Python Blockly по SSH. Адаптация оборудования ещё не завершена.",
+  "description_ar": "حزمة لوحة Linux من نوع Radxa ZERO 3W ‏(RK3566) لتشغيل Python Blockly عبر SSH. دعم العتاد قيد الإعداد.",
+  "brand": "Radxa",
+  "url": "https://docs.radxa.com/en/zero/zero3",
+  "keywords": ["aily", "blockly", "board", "Radxa", "ZERO3W", "RK3566", "Linux", "Python", "SSH", "Microduck"],
+  "author": "aily Project",
+  "state": "todo",
+  "license": "MIT"
+}

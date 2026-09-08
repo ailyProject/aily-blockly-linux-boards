@@ -1,0 +1,26 @@
+{
+  "name": "Microduck",
+  "version": "1.0.0",
+  "description": "Microduck Radxa ZERO 3W / RK3566 Linux Python board over SSH; robot-specific integration pending",
+  "core": "linux:python",
+  "type": "rockchip:rk3566:microduck",
+  "mode": ["python"],
+  "connector": ["ssh"],
+  "capabilities": {
+    "camera": true,
+    "imu": true,
+    "wifi": true,
+    "bluetooth": true
+  },
+  "analogPins": [],
+  "digitalPins": [],
+  "pwmPins": [],
+  "serialPort": [],
+  "serialPins": {},
+  "serialSpeed": [],
+  "i2c": [],
+  "i2cPins": {},
+  "spi": [],
+  "spiPins": {},
+  "builtinLed": []
+}

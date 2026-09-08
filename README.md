@@ -12,8 +12,12 @@ Python 开发板包，给 aily Blockly 使用。这不是 Arduino 板卡仓库�
 | `raspberrypi_4b` | `@aily-project/board-raspberrypi_4b` | `ssh` | Raspberry Pi 4B / BCM2711 |
 | `raspberrypi_0_2w` | `@aily-project/board-raspberrypi_0_2w` | `ssh` | Raspberry Pi Zero 2 W / RP3A0 + BCM2710A1 |
 | `walnutpi_2` | `@aily-project/board-walnutpi_2` | `ssh` | WalnutPi 2B / Allwinner T527 Linux CPython |
+| `microduck` | `@aily-project-linux/board-microduck` | `ssh` | Pollen Robotics Microduck / Radxa ZERO 3W / RK3566（todo） |
+| `radxa_zero_3w` | `@aily-project-linux/board-radxa_zero_3w` | `ssh` | Radxa ZERO 3W / RK3566 Linux CPython（todo） |
 
 所有模板都显式加载 Python 语言基础，以及文件、JSON、网络和系统能力；硬件入口按平台分流：Raspberry Pi 使用 gpiozero、I²C/SPI 与 Picamera2，Jetson Orin 使用 Jetson.GPIO 与 GStreamer，WalnutPi 2B 使用官方 Blinka 映射，CyberCAM 使用其板载外设拆分包。CUDA/TensorRT/PyTorch、Hailo、IMX500、Build HAT 等外设或版本敏感库不作为空白项目的默认依赖。
+
+Microduck 与 Radxa ZERO 3W 参考树莓派 Zero 的 Python/SSH 结构，模板先提供语言基础与通用文件、网络、系统、串口能力，GPIO 和机器人专用功能待适配。Microduck 的内部电机串口由官方 `robotd` 服务管理，详细边界与官方资料见各包的 `readme.md`。
 
 积木库见 [aily-blockly-linux-libraries](https://github.com/ailyProject/aily-blockly-linux-libraries)。
 

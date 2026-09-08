@@ -1,0 +1,87 @@
+{
+  "name": "Radxa ZERO 3W",
+  "version": "1.0.0",
+  "description": "Radxa ZERO 3W RK3566 Linux Python board over SSH; GPIO adaptation pending",
+  "core": "linux:python",
+  "type": "rockchip:rk3566:radxa_zero_3w",
+  "mode": ["python"],
+  "connector": ["ssh"],
+  "capabilities": {
+    "camera": false,
+    "display": false,
+    "touch": false,
+    "audioInput": false,
+    "audioOutput": false,
+    "imu": false,
+    "wifi": true,
+    "bluetooth": true,
+    "gpio": false,
+    "pwm": false,
+    "uart": true,
+    "i2c": false,
+    "spi": false
+  },
+  "analogPins": [],
+  "digitalPins": [
+    ["GPIO1_A0 (Pin 3)", "3"],
+    ["GPIO1_A1 (Pin 5)", "5"],
+    ["GPIO3_C4 (Pin 7 / PWM14_M0)", "7"],
+    ["GPIO0_D1 (Pin 8 / UART2 TX)", "8"],
+    ["GPIO0_D0 (Pin 10 / UART2 RX)", "10"],
+    ["GPIO3_A1 (Pin 11)", "11"],
+    ["GPIO3_A3 (Pin 12 / I2S3 SCLK)", "12"],
+    ["GPIO3_A2 (Pin 13 / I2S3 MCLK)", "13"],
+    ["GPIO3_B0 (Pin 15)", "15"],
+    ["GPIO3_B1 (Pin 16 / UART4 RX / PWM8_M0)", "16"],
+    ["GPIO3_B2 (Pin 18 / UART4 TX / PWM9_M0)", "18"],
+    ["GPIO4_C3 (Pin 19 / SPI3 MOSI)", "19"],
+    ["GPIO4_C5 (Pin 21 / SPI3 MISO)", "21"],
+    ["GPIO3_C1 (Pin 22)", "22"],
+    ["GPIO4_C2 (Pin 23 / SPI3 SCLK)", "23"],
+    ["GPIO4_C6 (Pin 24 / SPI3 CS0)", "24"],
+    ["GPIO4_B2 (Pin 27 / I2C4 SDA)", "27"],
+    ["GPIO4_B3 (Pin 28 / I2C4 SCL)", "28"],
+    ["GPIO3_B3 (Pin 29 / I2C5 SCL)", "29"],
+    ["GPIO3_B4 (Pin 31 / I2C5 SDA)", "31"],
+    ["GPIO3_C2 (Pin 32 / UART5 TX)", "32"],
+    ["GPIO3_C3 (Pin 33 / UART5 RX)", "33"],
+    ["GPIO3_A4 (Pin 35 / I2S3 LRCK)", "35"],
+    ["GPIO3_A7 (Pin 36)", "36"],
+    ["GPIO1_A4 (Pin 37)", "37"],
+    ["GPIO3_A6 (Pin 38 / I2S3 SDI)", "38"],
+    ["GPIO3_A5 (Pin 40 / I2S3 SDO)", "40"]
+  ],
+  "pwmPins": [
+    ["PWM14_M0 (Pin 7)", "7"],
+    ["PWM8_M0 (Pin 16)", "16"],
+    ["PWM9_M0 (Pin 18)", "18"],
+    ["PWM15_IR_M1 (Pin 19)", "19"],
+    ["PWM12_M1 (Pin 21)", "21"],
+    ["PWM14_M1 (Pin 23)", "23"],
+    ["PWM13_M1 (Pin 24)", "24"]
+  ],
+  "serialPort": [["UART2 (Pin 8/10; console by default)", "/dev/ttyS2"]],
+  "serialPins": {
+    "/dev/ttyS2": [["TX", "8"], ["RX", "10"]]
+  },
+  "serialSpeed": [
+    ["9600", "9600"],
+    ["19200", "19200"],
+    ["38400", "38400"],
+    ["57600", "57600"],
+    ["115200", "115200"],
+    ["1000000", "1000000"],
+    ["1500000", "1500000"]
+  ],
+  "i2c": [["I2C4 (M0)", "I2C4"], ["I2C5 (M0)", "I2C5"]],
+  "i2cPins": {
+    "I2C4": [["SDA", "27"], ["SCL", "28"]],
+    "I2C5": [["SDA", "31"], ["SCL", "29"]]
+  },
+  "spi": [["SPI3 (M1)", "SPI3"]],
+  "spiPins": {
+    "SPI3": [["CS0", "24"], ["SCLK", "23"], ["MOSI", "19"], ["MISO", "21"]]
+  },
+  "builtinLed": [],
+  "specialPins": {"uart": "/dev/ttyS2"}
+}

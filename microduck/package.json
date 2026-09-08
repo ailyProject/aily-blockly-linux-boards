@@ -1,0 +1,23 @@
+{
+  "name": "@aily-project-linux/board-microduck",
+  "nickname": "Microduck",
+  "version": "0.0.1",
+  "description": "Pollen Robotics Microduck biped robot with a Radxa ZERO 3W (RK3566) Linux computer. Python Blockly over SSH; robot-specific integration is pending.",
+  "description_en": "Pollen Robotics Microduck biped robot with a Radxa ZERO 3W (RK3566) Linux computer. Python Blockly over SSH; robot-specific integration is pending.",
+  "description_zh_cn": "Pollen Robotics Microduck 双足机器人，采用 Radxa ZERO 3W（RK3566）Linux 主板。通过 SSH 使用 Python Blockly，机器人专用功能待适配。",
+  "description_zh_hk": "Pollen Robotics Microduck 雙足機械人，採用 Radxa ZERO 3W（RK3566）Linux 主板。透過 SSH 使用 Python Blockly，機械人專用功能待適配。",
+  "description_ja": "Radxa ZERO 3W（RK3566）Linux コンピューターを搭載した Pollen Robotics Microduck 二足歩行ロボットです。SSH 経由で Python Blockly を使用します。ロボット固有の機能への対応は準備中です。",
+  "description_ko": "Radxa ZERO 3W(RK3566) Linux 컴퓨터를 탑재한 Pollen Robotics Microduck 이족 보행 로봇입니다. SSH를 통해 Python Blockly를 사용하며 로봇 전용 기능 연동은 준비 중입니다.",
+  "description_de": "Pollen Robotics Microduck Zweibeinroboter mit Radxa ZERO 3W (RK3566) Linux-Rechner. Python Blockly über SSH; die Integration der Roboterfunktionen steht noch aus.",
+  "description_fr": "Robot bipède Pollen Robotics Microduck avec un ordinateur Linux Radxa ZERO 3W (RK3566). Python Blockly via SSH ; l’intégration des fonctions propres au robot reste à réaliser.",
+  "description_es": "Robot bípedo Pollen Robotics Microduck con un ordenador Linux Radxa ZERO 3W (RK3566). Python Blockly por SSH; la integración de las funciones del robot está pendiente.",
+  "description_pt": "Robô bípede Pollen Robotics Microduck com computador Linux Radxa ZERO 3W (RK3566). Python Blockly via SSH; a integração das funções do robô está pendente.",
+  "description_ru": "Двуногий робот Pollen Robotics Microduck с компьютером Radxa ZERO 3W (RK3566) под Linux. Python Blockly через SSH; интеграция функций робота ещё не реализована.",
+  "description_ar": "روبوت Pollen Robotics Microduck ثنائي الأرجل بحاسوب Linux من نوع Radxa ZERO 3W ‏(RK3566). يستخدم Python Blockly عبر SSH؛ تكامل وظائف الروبوت الخاصة قيد الإعداد.",
+  "brand": "Pollen Robotics",
+  "url": "https://pollen-robotics.com/microduck/",
+  "keywords": ["aily", "blockly", "board", "Microduck", "Pollen Robotics", "Radxa", "RK3566", "Linux", "Python", "SSH", "robot"],
+  "author": "ailyProject",
+  "state": "todo",
+  "license": "MIT"
+}

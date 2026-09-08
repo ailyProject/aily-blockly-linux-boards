@@ -1,0 +1,22 @@
+{
+  "name": "project_",
+  "version": "0.0.1",
+  "description": "",
+  "board": "Microduck",
+  "devmode": "python",
+  "dependencies": {
+    "@aily-project-linux/board-microduck": "0.0.1",
+    "@aily-project-linux/lib-core": "0.0.1",
+    "@aily-project-linux/lib-core-logic": "0.0.1",
+    "@aily-project-linux/lib-core-loop": "0.0.1",
+    "@aily-project-linux/lib-core-math": "0.0.1",
+    "@aily-project-linux/lib-core-text": "0.0.1",
+    "@aily-project-linux/lib-core-variables": "0.0.1",
+    "@aily-project-linux/lib-datetime": "0.0.1",
+    "@aily-project-linux/lib-file": "0.0.1",
+    "@aily-project-linux/lib-json": "0.0.1",
+    "@aily-project-linux/lib-network": "0.0.1",
+    "@aily-project-linux/lib-filesystem": "0.0.1",
+    "@aily-project-linux/lib-serial": "0.0.1"
+  }
+}

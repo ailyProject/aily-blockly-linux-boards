@@ -8,3 +8,5 @@
 - `nvidia:tegra234:jetson_agx_orin`
 - `nvidia:tegra234:jetson_orin_nano`
 - `nvidia:tegra234:jetson_orin_nx`
+- `rockchip:rk3566:microduck`
+- `rockchip:rk3566:radxa_zero_3w`
