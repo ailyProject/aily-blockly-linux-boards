@@ -27,6 +27,8 @@ Microduck 与 Radxa ZERO 3W 参考树莓派 Zero 的 Python/SSH 结构，模板�
 
 板卡模板中的显式依赖不会绕过积木库的兼容性过滤。新增或修改 `board.type` 时，还必须在 `aily-blockly-linux-libraries` 对应包的 `compatibility.type` 中登记同一类型，否则库管理器会隐藏或拒绝这些依赖。
 
+`board.type` 使用 `厂商:SoC:板型` 格式，新增 SoC 或板型无需修改生成脚本。生成 `info.json` 时，已知 SoC 可自动补充硬件信息；未知 SoC 直接使用 `type` 的第二段作为型号，省略未知的架构、核心数和频率，不会因此报错。可运行 `node .scripts/generate-info.js --all --dry-run` 预览所有板卡的元数据。
+
 ```text
 <repo>/aily-blockly
 <repo>/aily-blockly-linux-boards

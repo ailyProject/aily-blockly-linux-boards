@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const os = require('node:os');
 const { execFileSync } = require('node:child_process');
 
 const repositoryRoot = path.resolve(__dirname, '..');
@@ -117,6 +118,27 @@ const cybercamTemplateLibraries = [
 function readJson(...segments) {
   return JSON.parse(fs.readFileSync(path.join(repositoryRoot, ...segments), 'utf8'));
 }
+
+test('info generation accepts a new SoC without registration', t => {
+  const temporaryRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'aily-new-soc-'));
+  t.after(() => fs.rmSync(temporaryRoot, { recursive: true, force: true }));
+  const scriptsDirectory = path.join(temporaryRoot, '.scripts');
+  const boardDirectory = path.join(temporaryRoot, 'new_board');
+  fs.mkdirSync(scriptsDirectory);
+  fs.mkdirSync(boardDirectory);
+  const generatorPath = path.join(scriptsDirectory, 'generate-info.js');
+  fs.copyFileSync(path.join(repositoryRoot, '.scripts', 'generate-info.js'), generatorPath);
+  const board = { ...readJson('cybercam', 'board.json'), type: 'new_vendor:new_soc:new_board' };
+  fs.writeFileSync(path.join(boardDirectory, 'board.json'), JSON.stringify(board));
+  fs.writeFileSync(path.join(boardDirectory, 'package.json'), JSON.stringify({
+    name: '@aily-project-linux/board-new_board',
+  }));
+
+  execFileSync(process.execPath, [generatorPath, '--all'], { stdio: 'pipe' });
+  const info = JSON.parse(fs.readFileSync(path.join(boardDirectory, 'info.json'), 'utf8'));
+  assert.deepEqual(info.mcu, { model: 'new_soc' });
+  assert.equal(info.core, board.type);
+});
 
 test('repository scripts support the Linux npm scope', () => {
   assert.doesNotThrow(() => execFileSync(

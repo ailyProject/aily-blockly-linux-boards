@@ -24,6 +24,7 @@ const EXCLUDE_DIRS = [
 ];
 
 // Linux 板卡沿用既有 info.json 的 mcu 字段承载主 SoC 信息。
+// 已知 SoC 的可选补充信息；新增 SoC 无需在此登记。
 const SOC_PROFILES = {
   'canaan:k230': {
     model: 'K230',
@@ -58,6 +59,12 @@ const SOC_PROFILES = {
     architecture: 'arm64',
     cores: 8,
     frequency: 1800,
+  },
+  'rockchip:rk3566': {
+    model: 'RK3566',
+    architecture: 'arm64',
+    cores: 4,
+    frequency: 1600,
   },
 };
 
@@ -130,15 +137,12 @@ function validateBoardJson(boardJson, dirName) {
 function getSocProfile(boardType) {
   const segments = boardType.split(':');
   const profileKey = `${segments[0]}:${segments[1]}`.toLowerCase();
-  const profile = SOC_PROFILES[profileKey];
-  if (!profile || !profile.architecture) {
-    throw new Error(`board.json type 使用了尚未配置的 SoC: ${boardType}`);
-  }
+  const profile = SOC_PROFILES[profileKey] || {};
   const mcu = {
-    model: profile.model,
-    architecture: profile.architecture,
+    model: profile.model || segments[1],
   };
 
+  if (profile.architecture) mcu.architecture = profile.architecture;
   if (profile.cores != null) mcu.cores = profile.cores;
   if (profile.frequency != null) {
     mcu.frequency = { value: profile.frequency, unit: 'MHz' };
